@@ -1,0 +1,401 @@
+import { firstRun, lastMonths } from '@/utils/date';
+
+import {
+  type Account,
+  type AjoCircle,
+  type AutoPayment,
+  type BankCard,
+  type BotOrder,
+  type BudgetLimits,
+  type ChatMessage,
+  type Device,
+  type Dispute,
+  type Friend,
+  type Goal,
+  type Lock,
+  type Notice,
+  type Party,
+  type Profile,
+  type Stock,
+  type Trader,
+  type Transaction,
+} from './types';
+
+const naira = (amount: number) => amount * 100;
+
+const names = lastMonths();
+const months = (...amounts: number[]) =>
+  names.map((month, i) => ({ month, amount: naira(amounts[i] ?? 0) }));
+
+export const account: Account = {
+  firstName: 'Adaeze',
+  accountNumber: '0123456780',
+  bankName: 'Peak Remit',
+  balance: 234_000_50,
+};
+
+export const goals: Goal[] = [
+  {
+    id: 'summer-vacation',
+    name: 'Summer vacation',
+    note: 'Two weeks in Zanzibar with the girls',
+    kind: 'travel',
+    saved: naira(200_000),
+    target: naira(500_000),
+    timeLeft: '20 days to go',
+    auto: { amount: naira(7_500), every: 'week' },
+    growth: 112,
+    growthSince: names[3] ?? '',
+    monthly: months(38_000, 33_000, 24_000, 30_000, 43_500, 31_500),
+  },
+  {
+    id: 'real-estate',
+    name: 'Real estate',
+    note: 'Deposit for a plot in Ibeju-Lekki',
+    kind: 'home',
+    saved: naira(1_426_000),
+    target: naira(2_300_000),
+    timeLeft: '2 years to go',
+    growth: 38,
+    growthSince: names[0] ?? '',
+    monthly: months(210_000, 180_000, 246_000, 255_000, 265_000, 270_000),
+  },
+  {
+    id: 'masters-degree',
+    name: "Master's degree",
+    note: 'First year fees at UNILAG',
+    kind: 'education',
+    saved: naira(312_000),
+    target: naira(780_000),
+    timeLeft: '8 months to go',
+    growth: 24,
+    growthSince: names[2] ?? '',
+    monthly: months(45_000, 52_000, 48_000, 50_000, 55_000, 62_000),
+  },
+];
+
+/** Today, so many minutes ago. */
+const ago = (minutes: number) => Date.now() - minutes * 60_000;
+
+/** An earlier day at a set time, such as on(3, 18, 52). */
+const on = (daysAgo: number, hours: number, minutes: number) => {
+  const date = new Date();
+  date.setDate(date.getDate() - daysAgo);
+  return date.setHours(hours, minutes, 0, 0);
+};
+
+/** A set day last month. */
+const lastMonth = (day: number, hours: number, minutes: number) => {
+  const now = new Date();
+  return new Date(now.getFullYear(), now.getMonth() - 1, day, hours, minutes).getTime();
+};
+
+const withReference = (rows: Omit<Transaction, 'reference'>[]): Transaction[] =>
+  rows
+    .map((row, i) => ({ ...row, reference: `PR-7204-${String(1800 + i * 37)}` }))
+    .sort((a, b) => b.at - a.at);
+
+export const goalTransactions = withReference([
+  { id: 't1', title: 'Goal top up', detail: 'From main balance', amount: naira(12_000), at: ago(130), status: 'successful' },
+  { id: 't2', title: 'Goal top up', detail: 'Automatic saving', amount: naira(7_500), at: on(1, 8, 0), status: 'pending' },
+  { id: 't3', title: 'Goal top up', detail: 'From main balance', amount: naira(5_000), at: on(9, 13, 25), status: 'failed' },
+  { id: 't4', title: 'Goal top up', detail: 'Automatic saving', amount: naira(7_500), at: on(15, 8, 0), status: 'successful' },
+]);
+
+const chinedu: Party = { name: 'Chinedu Okafor', bank: 'Access Bank', account: '0698112043' };
+const bisi: Party = { name: 'Bisi Adeyemi', bank: 'GTBank', account: '0123456789' };
+const tunde: Party = { name: 'Tunde Bello', bank: 'Zenith Bank', account: '2084417735' };
+
+export const recipients: Party[] = [bisi, chinedu, tunde];
+
+/** The owner's account at another bank, for withdrawals. */
+export const linkedAccount: Party = {
+  name: 'Adaeze Okonkwo',
+  bank: 'First Bank',
+  account: '3051287764',
+};
+
+export const transactions = withReference([
+  { id: 'h1', title: 'Airtime', detail: 'MTN 0803 555 0142', amount: naira(-2_000), at: ago(35), status: 'successful', service: 'airtime' },
+  { id: 'h2', title: 'Chinedu Okafor', detail: 'Transfer received', amount: naira(45_000), at: ago(190), status: 'successful', party: chinedu, note: 'For the generator' },
+  { id: 'h3', title: 'WAEC result token', detail: '1 token', amount: naira(-3_850), at: ago(320), status: 'pending', service: 'education' },
+  { id: 'h4', title: 'Data', detail: 'Airtel 10 GB, 30 days', amount: naira(-4_000), at: on(1, 20, 16), status: 'successful', service: 'data' },
+  { id: 'h5', title: 'Bisi Adeyemi', detail: 'Transfer to GTBank', amount: naira(-15_500), at: on(1, 16, 33), status: 'failed', party: bisi },
+  { id: 'h6', title: 'Ajo contribution', detail: 'Family circle, week 6', amount: naira(-10_000), at: on(1, 9, 0), status: 'successful', service: 'ajo' },
+  { id: 'h7', title: 'Flight booking', detail: 'Lagos to Abuja', amount: naira(-118_400), at: on(3, 18, 52), status: 'successful', service: 'flights' },
+  { id: 'h8', title: 'Stocks', detail: 'MTN Nigeria, 40 units', amount: naira(-19_750), at: on(3, 13, 14), status: 'reversed', service: 'stocks' },
+  { id: 'h9', title: 'Tunde Bello', detail: 'Transfer received', amount: naira(82_500), at: on(4, 17, 27), status: 'successful', party: tunde },
+  { id: 'h10', title: 'International payment', detail: 'To Ama Mensah, Ghana', amount: naira(-60_000), at: on(4, 12, 48), status: 'pending', service: 'international' },
+  { id: 'h11', title: 'Electricity', detail: 'Ikeja Electric, prepaid', amount: naira(-12_000), at: on(5, 7, 39), status: 'successful', service: 'electricity' },
+  { id: 'h12', title: 'NECO token', detail: '2 tokens', amount: naira(-2_600), at: on(6, 15, 10), status: 'successful', service: 'education' },
+  { id: 'h13', title: 'Ajo payout', detail: 'Office circle', amount: naira(150_000), at: on(7, 10, 0), status: 'successful', service: 'ajo' },
+  { id: 'h14', title: 'Cable TV', detail: 'DStv Compact', amount: naira(-19_000), at: on(8, 20, 22), status: 'successful', service: 'tv' },
+  { id: 'h15', title: 'Bisi Adeyemi', detail: 'Transfer to GTBank', amount: naira(-25_000), at: lastMonth(21, 14, 5), status: 'successful', party: bisi, fee: naira(25) },
+  { id: 'h16', title: 'Data', detail: 'MTN 5 GB, 30 days', amount: naira(-2_500), at: lastMonth(14, 8, 47), status: 'successful', service: 'data' },
+  { id: 'h18', title: 'Electricity', detail: 'Ikeja Electric, prepaid', amount: naira(-20_000), at: lastMonth(17, 19, 30), status: 'successful', service: 'electricity' },
+  { id: 'h19', title: 'Flight booking', detail: 'Abuja to Lagos', amount: naira(-104_600), at: lastMonth(9, 9, 12), status: 'successful', service: 'flights' },
+  { id: 'h17', title: 'Tunde Bello', detail: 'Transfer received', amount: naira(64_000), at: lastMonth(6, 11, 18), status: 'successful', party: tunde },
+]);
+
+const day = 86_400_000;
+
+export const locks: Lock[] = [
+  {
+    id: 'l1',
+    name: 'Next year rent',
+    amount: naira(150_000),
+    interest: naira(9_041),
+    startedAt: Date.now() - 70 * day,
+    until: Date.now() + 130 * day,
+  },
+];
+
+export const circles: AjoCircle[] = [
+  {
+    id: 'office',
+    name: 'Office circle',
+    amount: naira(25_000),
+    every: 'month',
+    members: ['Tunde Bello', 'Ngozi Eze', 'Kunle Lawal', 'You', 'Halima Musa', 'Sade Balogun'].map(
+      (name) => ({ name, you: name === 'You' }),
+    ),
+    round: 5,
+    paid: false,
+    code: 'OFF-4821',
+  },
+  {
+    id: 'family',
+    name: 'Family circle',
+    amount: naira(10_000),
+    every: 'week',
+    members: [
+      'Mummy',
+      'Emeka Okonkwo',
+      'Aunty Ify',
+      'Uche Okonkwo',
+      'Chidi Okonkwo',
+      'Uncle Obi',
+      'You',
+      'Amara Okonkwo',
+    ].map((name) => ({ name, you: name === 'You' })),
+    round: 6,
+    paid: true,
+    code: 'FAM-1960',
+  },
+];
+
+/** Made-up prices that wander up to today's price. */
+const prices = (now: number, change: number) =>
+  Array.from({ length: 12 }, (_, i) =>
+    Math.round(naira(now) * (1 - ((11 - i) / 11) * change + (i === 11 ? 0 : Math.sin(i * 2.1) * 0.015))),
+  );
+
+const stock = (
+  ticker: string,
+  name: string,
+  about: string,
+  price: number,
+  change: number,
+  units = 0,
+): Stock => ({ ticker, name, about, price: naira(price), history: prices(price, change), units });
+
+export const stocks: Stock[] = [
+  stock('MTNN', 'MTN Nigeria', 'Phone and internet', 493.75, 0.08, 40),
+  stock('DANGCEM', 'Dangote Cement', 'Building materials', 612.4, -0.04),
+  stock('GTCO', 'GTCO', 'Banking', 92.35, 0.11, 150),
+  stock('ZENITHBANK', 'Zenith Bank', 'Banking', 68.9, 0.05),
+  stock('NESTLE', 'Nestle Nigeria', 'Food and drinks', 1_840, -0.07),
+  stock('SEPLAT', 'Seplat Energy', 'Oil and gas', 5_420.5, 0.13),
+];
+
+export const limits: BudgetLimits = {
+  phone: naira(8_000),
+  home: naira(38_000),
+  travel: naira(100_000),
+};
+
+/** Spending in the four months before last month. */
+export const olderSpending = [142_300, 118_750, 167_900, 96_400].map(naira);
+
+export const autoPayments: AutoPayment[] = [
+  {
+    id: 'a1',
+    every: 'week',
+    nextAt: firstRun('week'),
+    paused: false,
+    paidIds: ['h1'],
+    order: {
+      title: 'Airtime',
+      detail: 'MTN 08035550142',
+      service: 'airtime',
+      direction: 'out',
+      amount: naira(2_000),
+      fee: 0,
+      lines: [
+        { label: 'Network', value: 'MTN' },
+        { label: 'Phone number', value: '08035550142' },
+      ],
+      done: { title: 'Airtime sent', body: '' },
+    },
+  },
+  {
+    id: 'a2',
+    every: 'month',
+    nextAt: firstRun('month'),
+    paused: false,
+    paidIds: ['h15'],
+    order: {
+      title: bisi.name,
+      detail: `Transfer to ${bisi.bank}`,
+      party: bisi,
+      direction: 'out',
+      amount: naira(25_000),
+      fee: naira(25),
+      lines: [],
+      done: { title: 'Money sent', body: '' },
+    },
+  },
+];
+
+/** Made-up Bybit account and prices. */
+export const trader: Trader = {
+  connected: false,
+  running: false,
+  usdt: 250_00,
+  approval: false,
+};
+
+const HOUR = 3_600_000;
+const botOrder = (
+  hoursAgo: number,
+  amount: number,
+  person: Party,
+  status: BotOrder['status'],
+  reason?: string,
+): BotOrder => {
+  const at = Date.now() - hoursAgo * HOUR;
+  const price = naira(1_445);
+  const paid = status === 'completed' || status === 'awaiting';
+  return {
+    id: `20${String(at).slice(1)}${String(amount).padStart(6, '0')}`,
+    amount: naira(amount),
+    usdt: Math.floor((naira(amount) * 100) / price),
+    price,
+    at,
+    status,
+    reason,
+    person,
+    paidAt: paid ? at + 90_000 : undefined,
+    code: paid ? `TRF-${String(at).slice(-8)}` : undefined,
+  };
+};
+const person = (name: string, bank: string, account: string): Party => ({ name, bank, account });
+
+/** Bybit orders from before the app was opened, newest first. */
+export const botOrders: BotOrder[] = [
+  botOrder(0.4, 18_500, person('Kunle Ogunleye', 'OPay', '8031120000'), 'failed', 'No account found with this number.'),
+  botOrder(2, 42_000, person('Zainab Lawal', 'First Bank', '3087714520'), 'failed', 'The bank did not answer. No money left your account.'),
+  botOrder(26, 35_000, person('Emeka Nwosu', 'Moniepoint', '6120983347'), 'awaiting', 'The seller is late. You can appeal on Bybit.'),
+  botOrder(29, 60_000, person('Halima Musa', 'GTBank', '0223318940'), 'completed'),
+  botOrder(33, 25_000, person('Uche Eze', 'Access Bank', '0761128835'), 'completed'),
+  botOrder(52, 48_000, person('Sade Danjuma', 'Kuda', '2011740936'), 'completed'),
+  botOrder(55, 15_000, person('Segun Balogun', 'UBA', '2093345817'), 'cancelled', 'The seller cancelled on Bybit.'),
+  botOrder(77, 72_500, person('Ifeoma Okoro', 'Zenith Bank', '2118840673'), 'completed'),
+  botOrder(101, 90_000, person('Fatima Ibrahim', 'PalmPay', '9034417752'), 'completed'),
+  botOrder(127, 31_000, person('Ngozi Effiong', 'FCMB', '4471920386'), 'completed'),
+  botOrder(198, 54_000, person('Kunle Musa', 'Wema Bank', '0128857341'), 'completed'),
+  botOrder(262, 66_000, person('Halima Eze', 'Sterling Bank', '0067713925'), 'completed'),
+  botOrder(410, 40_000, person('Uche Lawal', 'Fidelity Bank', '6237718845'), 'completed'),
+];
+
+export const profile: Profile = {
+  name: 'Adaeze Okonkwo',
+  phone: '0803 *** 0142',
+  tier: 2,
+  frozen: false,
+};
+
+export const devices: Device[] = [
+  { id: 'this', name: 'This phone', detail: 'Using it now', current: true },
+  { id: 'old', name: 'Tecno Spark 10', detail: 'Lagos, 12 days ago', current: false },
+];
+
+export const cards: BankCard[] = [
+  {
+    id: 'c1',
+    kind: 'virtual',
+    name: 'Online shopping',
+    last4: '4821',
+    expires: '09/29',
+    status: 'active',
+    dayLimit: naira(100_000),
+    spentToday: naira(12_400),
+    online: true,
+    abroad: false,
+    atm: false,
+  },
+  {
+    id: 'c2',
+    kind: 'physical',
+    name: 'Everyday card',
+    last4: '7736',
+    expires: '03/28',
+    status: 'active',
+    dayLimit: naira(200_000),
+    spentToday: 0,
+    online: true,
+    abroad: false,
+    atm: true,
+  },
+];
+
+export const messages: ChatMessage[] = [
+  {
+    id: 'm1',
+    from: 'us',
+    text: 'Hello Adaeze. How can we help you today?',
+    at: Date.now(),
+  },
+];
+
+export const disputes: Dispute[] = [
+  {
+    id: 'd1',
+    reference: 'DR-5521',
+    transactionId: 'h10',
+    title: 'International payment',
+    amount: naira(-60_000),
+    reason: 'The money did not arrive',
+    status: 'checking',
+    times: { received: on(3, 10, 5), checking: on(3, 14, 40) },
+  },
+  {
+    id: 'd2',
+    reference: 'DR-4870',
+    transactionId: 'h15',
+    title: 'Bisi Adeyemi',
+    amount: naira(-25_000),
+    reason: 'The money did not arrive',
+    status: 'resolved',
+    times: {
+      received: lastMonth(21, 16, 0),
+      checking: lastMonth(21, 17, 30),
+      resolved: lastMonth(22, 9, 15),
+    },
+    outcome: 'GTBank told us the money reached Bisi Adeyemi on the same day.',
+  },
+];
+
+export const friends: Friend[] = [
+  { name: 'Halima Musa', at: on(2, 11, 20), status: 'ready' },
+  { name: 'Kunle Lawal', at: on(5, 15, 45), status: 'ready' },
+  { name: 'Ngozi Eze', at: on(6, 9, 10), status: 'joined' },
+  { name: 'Tunde Bello', at: lastMonth(12, 13, 0), status: 'paid' },
+];
+
+export const notices: Notice[] = [
+  { id: 'n1', kind: 'money', title: 'Money received', body: 'Chinedu Okafor sent you \u20A645,000.', at: ago(190), read: false },
+  { id: 'n2', kind: 'reward', title: 'You have a reward', body: 'Halima Musa joined with your code.', at: on(2, 11, 20), read: false },
+  { id: 'n3', kind: 'help', title: 'We are checking your report', body: 'International payment, DR-5521.', at: on(3, 14, 40), read: true },
+  { id: 'n4', kind: 'safety', title: 'New phone logged in', body: 'Tecno Spark 10, Lagos. If this was not you, open Security.', at: on(12, 8, 30), read: true },
+];
