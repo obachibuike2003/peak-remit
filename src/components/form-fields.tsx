@@ -9,7 +9,8 @@ import { Input, type InputProps, Text, type IconName } from '@/components/ui';
 import { useAccount } from '@/services/queries';
 import { usePreferences } from '@/store/preferences';
 import { spacing } from '@/theme';
-import { formatNaira, formatTyped } from '@/utils/money';
+import { youHave } from '@/utils/account-text';
+import { formatTyped } from '@/utils/money';
 
 interface Bound<T extends FieldValues> {
   control: Control<T>;
@@ -54,7 +55,7 @@ export function FormAmount<T extends FieldValues>({
   const hidden = usePreferences((s) => s.balanceHidden);
   const balance =
     showBalance && account.data && !hidden
-      ? `You have ${formatNaira(account.data.balance)}`
+      ? youHave(account.data)
       : undefined;
   return (
     <Controller

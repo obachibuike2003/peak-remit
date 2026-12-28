@@ -9,6 +9,7 @@ import { Menu, MenuRow } from '@/components/menu';
 import { SwitchRow } from '@/components/switch-row';
 import { TabScreen } from '@/components/tab-screen';
 import { Bubble, Button, Card, LoadError, Sheet, Skeleton, Text } from '@/components/ui';
+import { bank } from '@/services/bank';
 import { useAccount, useProfile } from '@/services/queries';
 import { TIERS } from '@/services/tiers';
 import { usePreferences } from '@/store/preferences';
@@ -28,6 +29,8 @@ export default function ProfileScreen() {
     close();
     signOut();
     queryClient.clear();
+    // The next log in starts on the personal account.
+    void bank.openAccount('personal');
   };
 
   return (

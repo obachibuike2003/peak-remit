@@ -47,7 +47,7 @@ export const receiptHtml = (t: Transaction, account: Account) =>
   page(
     `Receipt ${t.reference}`,
     `<p>Receipt</p><h2>${formatNaira(Math.abs(t.amount))}</h2><p>${statusLook[t.status].label}</p>
-<table>${[{ label: 'Account holder', value: account.firstName }, ...transactionLines(t)]
+<table>${[{ label: 'Account holder', value: account.name }, ...transactionLines(t)]
       .map(({ label, value }) => `<tr><td>${safe(label)}</td><td>${safe(value)}</td></tr>`)
       .join('')}</table>`,
   );
@@ -61,7 +61,7 @@ export const statementHtml = (
   page(
     `Statement ${period}`,
     `<p>Account statement: ${safe(period)}</p>
-<p>${safe(account.firstName)}, ${safe(account.accountNumber)}</p>
+<p>${safe(account.name)}, ${safe(account.accountNumber)}</p>
 <p>Money in ${formatNaira(totals.moneyIn)}. Money out ${formatNaira(totals.moneyOut)}, with fees.</p>
 <table><tr><th>Date</th><th>Details</th><th>Status</th><th>Amount</th></tr>${items
       .map(

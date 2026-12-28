@@ -14,6 +14,7 @@ import { useAccount } from '@/services/queries';
 import { usePreferences } from '@/store/preferences';
 import { useTransfer } from '@/store/transfer';
 import { spacing } from '@/theme';
+import { youHave } from '@/utils/account-text';
 import { formatNaira, formatTyped, parseNaira } from '@/utils/money';
 
 const LEAST = 100_00;
@@ -93,7 +94,7 @@ export default function AmountScreen() {
               error={fieldState.error?.message}
               hint={
                 account.data && !hidden
-                  ? `You have ${formatNaira(account.data.balance)}`
+                  ? youHave(account.data)
                   : undefined
               }
               keyboardType="decimal-pad"

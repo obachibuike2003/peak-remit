@@ -14,7 +14,9 @@ import { useTransfer } from '@/store/transfer';
 import { radius, spacing } from '@/theme';
 
 const BILLS = SERVICES.filter((s) =>
-  ['airtime', 'data', 'electricity', 'tv', 'education', 'flights', 'international'].includes(s.id),
+  ['airtime', 'data', 'electricity', 'tv', 'betting', 'education', 'flights', 'international'].includes(
+    s.id,
+  ),
 );
 
 export default function PaymentsScreen() {

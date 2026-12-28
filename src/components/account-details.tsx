@@ -31,7 +31,7 @@ export function AccountDetails({ account }: { account: Account }) {
       <Text color="textSecondary">Send money to this account from any bank app.</Text>
       <View
         accessible
-        accessibilityLabel={`${account.bankName}, account number ${account.accountNumber.split('').join(' ')}`}
+        accessibilityLabel={`${account.name}, ${account.bankName}, account number ${account.accountNumber.split('').join(' ')}`}
         style={[styles.box, { backgroundColor: colors.brandTint }]}>
         <Text variant="caption" color="textSecondary">
           {account.bankName}
@@ -39,6 +39,7 @@ export function AccountDetails({ account }: { account: Account }) {
         <Text variant="title" numeric>
           {account.accountNumber}
         </Text>
+        <Text variant="label">{account.name}</Text>
       </View>
       <Button
         icon={copied ? 'checkmark' : 'copy-outline'}

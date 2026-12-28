@@ -7,13 +7,13 @@ import { formatNaira, type Kobo } from '@/utils/money';
 
 import { HOME_BANK } from './banks';
 import { UserError } from './errors';
-import { account, olderSpending } from './fake-data';
-import { madeUpName, newReference, records, reply } from './records';
+import { madeUpName, newReference, openAccount, records, reply } from './records';
 import { rewardsReady } from './rewards-rules';
 import { addCard } from './cards-rules';
 import { TIERS } from './tiers';
 import {
   type Account,
+  type AccountKind,
   type BudgetId,
   type BudgetLimits,
   type Party,
@@ -66,11 +66,21 @@ export const bank = {
     await reply(null, 150);
     checkCanSend(amount, service);
   },
-  getAccount: (): Promise<Account> => reply({ ...account, balance: records.balance }),
+  getAccount: (): Promise<Account> => 
+    reply({ ...records.account, balance: records.balance }),
+  /** Personal or business. Each has its own balance, number and history. */
+  async openAccount(kind: AccountKind) {
+    await reply(null, 200);
+    openAccount(kind);
+  },
   /** Newest first. */
   getTransactions: (): Promise<Transaction[]> => reply([...records.transactions]),
   async getTransaction(id: string): Promise<Transaction> {
-    const found = [...records.transactions, ...records.goalTransactions].find((t) => t.id === id);
+    const found = [
+      ...records.transactions,
+      ...records.parked.transactions,
+      ...records.goalTransactions,
+    ].find((t) => t.id === id);
     await reply(null, 250);
     if (!found) throw new Error('Transaction not found');
     return found;
@@ -83,7 +93,10 @@ export const bank = {
   /** Name check. The names are made up. */
   async findName(bankName: string, accountNumber: string): Promise<string> {
     await reply(null, 900);
-    if (bankName === HOME_BANK && accountNumber === account.accountNumber) {
+    const own = [records.account, records.parked.account].some(
+      (a) => a.accountNumber === accountNumber,
+    );
+    if (bankName === HOME_BANK && own) {
       throw new UserError('This is your own account. Choose another one.');
     }
     if (accountNumber.endsWith('0000')) {
@@ -195,7 +208,7 @@ export const bank = {
     records.limits = { ...records.limits, [id]: amount };
   },
   /** Spending for the four months before last month, oldest first. */
-  getOlderSpending: (): Promise<Kobo[]> => reply(olderSpending, 300),
+  getOlderSpending: (): Promise<Kobo[]> => reply(records.olderSpending, 300),
 };
 
 /** Digits in groups of four, such as "4821 0937". */

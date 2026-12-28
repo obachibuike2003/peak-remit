@@ -95,6 +95,7 @@ export default function RootLayout() {
               <Stack.Screen name="pay/data" options={{ title: 'Buy data' }} />
               <Stack.Screen name="pay/electricity" options={{ title: 'Electricity' }} />
               <Stack.Screen name="pay/tv" options={{ title: 'Cable TV' }} />
+              <Stack.Screen name="pay/betting" options={{ title: 'Betting' }} />
               <Stack.Screen name="pay/education" options={{ title: 'Exam tokens' }} />
               <Stack.Screen name="pay/flights" options={{ title: 'Book a flight' }} />
               <Stack.Screen name="pay/international" options={{ title: 'Send abroad' }} />

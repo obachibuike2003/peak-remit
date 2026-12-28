@@ -1,4 +1,4 @@
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { CardShine } from '@/components/card-shine';
 import { Icon, type IconName, PressableScale, Text } from '@/components/ui';
@@ -26,6 +26,9 @@ export function BalanceHero({
   const { colors } = useTheme();
   const { balanceHidden, toggleBalance } = usePreferences();
   const [naira, kobo] = formatNaira(account.balance).split('.');
+  // Browsers cannot shrink text to fit, so millions get a smaller size on small phones.
+  const { width } = useWindowDimensions();
+  const size = width < 360 && naira.length > 8 ? 'title' : 'hero';
 
   return (
     <View style={[styles.card, elevation.high, { backgroundColor: colors.brand }]}>
@@ -36,7 +39,7 @@ export function BalanceHero({
         style={styles.balance}>
         <View style={styles.row}>
           <Text variant="body" color="onBrand" chrome>
-            Available balance
+            {account.kind === 'business' ? 'Business balance' : 'Available balance'}
           </Text>
           <Icon
             name={balanceHidden ? 'eye-off-outline' : 'eye-outline'}
@@ -44,10 +47,10 @@ export function BalanceHero({
             color="onBrand"
           />
         </View>
-        <Text variant="hero" color="onBrand" numeric chrome numberOfLines={1} adjustsFontSizeToFit>
+        <Text variant={size} color="onBrand" numeric chrome numberOfLines={1} adjustsFontSizeToFit>
           {balanceHidden ? HIDDEN : `${naira}.`}
           {balanceHidden ? null : (
-            <Text variant="hero" color="onBrandSoft" numeric chrome>
+            <Text variant={size} color="onBrandSoft" numeric chrome>
               {kobo}
             </Text>
           )}

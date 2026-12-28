@@ -24,6 +24,7 @@ const ICONS = {
   international: 'globe-outline',
   electricity: 'flash-outline',
   tv: 'tv-outline',
+  betting: 'football-outline',
   'locked-savings': 'lock-closed-outline',
   budget: 'pie-chart-outline',
   cards: 'card-outline',

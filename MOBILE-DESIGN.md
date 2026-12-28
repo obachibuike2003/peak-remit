@@ -41,6 +41,7 @@ savings       (from All services) -> goal/[id], goal/new
   profile     Profile   -> account/tier, account/security -> account/change-code, notifications/settings,
                            support -> support/chat, support/report, support/dispute/[id]; invite
   Home bell             -> notifications
+  Home switch           -> Personal or Business account, each with its own balance and history
   Freezing the account and the daily limit of each account level are enforced in `services/bank.ts`,
   so every payment follows them. PinSheet asks for the PIN for changes that are not payments.
 send          index (person), amount, review, pin, result. Withdraw reuses it with the

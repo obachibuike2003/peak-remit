@@ -28,10 +28,21 @@ const months = (...amounts: number[]) =>
   names.map((month, i) => ({ month, amount: naira(amounts[i] ?? 0) }));
 
 export const account: Account = {
+  kind: 'personal',
   firstName: 'Adaeze',
+  name: 'Adaeze Okonkwo',
   accountNumber: '0123456780',
   bankName: 'Peak Remit',
   balance: 234_000_50,
+};
+
+export const businessAccount: Account = {
+  kind: 'business',
+  firstName: 'Adaeze',
+  name: 'Adaeze Stores',
+  accountNumber: '0123456791',
+  bankName: 'Peak Remit',
+  balance: 1_482_600_75,
 };
 
 export const goals: Goal[] = [
@@ -137,6 +148,25 @@ export const transactions = withReference([
   { id: 'h17', title: 'Tunde Bello', detail: 'Transfer received', amount: naira(64_000), at: lastMonth(6, 11, 18), status: 'successful', party: tunde },
 ]);
 
+const mainland: Party = { name: 'Mainland Fabrics Ltd', bank: 'Zenith Bank', account: '1014477362' };
+const kemi: Party = { name: 'Kemi Adewale', bank: 'Moniepoint', account: '8064419027' };
+const lekki: Party = { name: 'Lekki Fashion Hub', bank: 'Access Bank', account: '0771930458' };
+
+export const businessRecipients: Party[] = [mainland, kemi];
+
+export const businessTransactions = withReference([
+  { id: 'b1', title: 'Lekki Fashion Hub', detail: 'Transfer received', amount: naira(186_000), at: ago(48), status: 'successful', party: lekki, note: 'Invoice 0142' },
+  { id: 'b2', title: 'Mainland Fabrics Ltd', detail: 'Transfer to Zenith Bank', amount: naira(-240_000), at: ago(210), status: 'successful', party: mainland, fee: naira(50), note: 'New stock' },
+  { id: 'b3', title: 'Data', detail: 'MTN 20 GB, 30 days', amount: naira(-7_500), at: on(1, 9, 20), status: 'successful', service: 'data' },
+  { id: 'b4', title: 'Ngozi Eze', detail: 'Transfer received', amount: naira(32_500), at: on(1, 15, 42), status: 'successful' },
+  { id: 'b5', title: 'Kemi Adewale', detail: 'Transfer to Moniepoint', amount: naira(-85_000), at: on(2, 17, 5), status: 'pending', party: kemi, fee: naira(50), note: 'Salary' },
+  { id: 'b6', title: 'Electricity', detail: 'Eko Electric, prepaid', amount: naira(-45_000), at: on(4, 8, 15), status: 'successful', service: 'electricity' },
+  { id: 'b7', title: 'Lekki Fashion Hub', detail: 'Transfer received', amount: naira(410_000), at: on(6, 12, 30), status: 'successful', party: lekki, note: 'Invoice 0137' },
+  { id: 'b8', title: 'Mainland Fabrics Ltd', detail: 'Transfer to Zenith Bank', amount: naira(-320_000), at: lastMonth(18, 10, 40), status: 'successful', party: mainland, fee: naira(50) },
+  { id: 'b9', title: 'Kemi Adewale', detail: 'Transfer to Moniepoint', amount: naira(-85_000), at: lastMonth(26, 16, 0), status: 'successful', party: kemi, fee: naira(50), note: 'Salary' },
+  { id: 'b10', title: 'Lekki Fashion Hub', detail: 'Transfer received', amount: naira(655_000), at: lastMonth(11, 13, 12), status: 'successful', party: lekki },
+]);
+
 const day = 86_400_000;
 
 export const locks: Lock[] = [
@@ -216,6 +246,7 @@ export const limits: BudgetLimits = {
 
 /** Spending in the four months before last month. */
 export const olderSpending = [142_300, 118_750, 167_900, 96_400].map(naira);
+export const businessOlderSpending = [388_000, 412_500, 295_000, 467_200].map(naira);
 
 export const autoPayments: AutoPayment[] = [
   {

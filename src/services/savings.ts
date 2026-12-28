@@ -29,9 +29,10 @@ export const savings = {
   },
   /** Seen from the goal, so money put in is positive. */
   async getGoalTransactions(id: string): Promise<Transaction[]> {
-    const recent = records.transactions
+    const recent = [...records.transactions, ...records.parked.transactions]
       .filter((t) => t.goalId === id)
-      .map((t) => ({ ...t, amount: -t.amount }));
+      .map((t) => ({ ...t, amount: -t.amount }))
+      .sort((a, b) => b.at - a.at);
     const older = firstGoals.some((g) => g.id === id) ? records.goalTransactions : [];
     return reply([...recent, ...older]);
   },

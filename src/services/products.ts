@@ -27,6 +27,16 @@ export const POWER_COMPANIES = [
   'Yola Electric',
 ];
 
+export const BETTING_COMPANIES = [
+  '1xBet',
+  'Bet9ja',
+  'BetKing',
+  'Betway',
+  'MSport',
+  'NairaBet',
+  'SportyBet',
+];
+
 export const AIRPORTS = [
   { city: 'Lagos', country: 'Nigeria', code: 'LOS' },
   { city: 'Abuja', country: 'Nigeria', code: 'ABV' },
@@ -109,7 +119,7 @@ export const products = {
       })),
     ),
 
-  /** Who owns a meter or a TV card. The names are made up. */
+  /** Who owns a meter, a TV card or a betting wallet. The names are made up. */
   async findCustomer(_company: string, number: string): Promise<string> {
     await reply(null, 900);
     if (number.endsWith('0000')) {

@@ -2,6 +2,10 @@ import {
   account,
   autoPayments,
   botOrders,
+  businessAccount,
+  businessOlderSpending,
+  businessRecipients,
+  businessTransactions,
   cards,
   circles,
   devices,
@@ -14,25 +18,60 @@ import {
   locks,
   messages,
   notices,
+  olderSpending,
   profile,
   recipients,
   stocks,
   trader,
   transactions,
 } from './fake-data';
-import { type Notice, type Transaction } from './types';
+import {
+  type Account,
+  type AccountKind,
+  type BudgetLimits,
+  type Notice,
+  type Party,
+  type Transaction,
+} from './types';
 
-/** Stands in for the bank's own database. Resets when the app restarts. Screens never read it. */
-export const records = {
+/** What belongs to one account. Goals, cards, the bot and the rest are shared by both. */
+interface Ledger {
+  account: Account;
+  balance: number;
+  transactions: Transaction[];
+  recipients: Party[];
+  limits: BudgetLimits;
+  olderSpending: number[];
+}
+
+const personal: Ledger = {
+  account,
   balance: account.balance,
   transactions,
   recipients,
+  limits,
+  olderSpending,
+};
+
+const business: Ledger = {
+  account: businessAccount,
+  balance: businessAccount.balance,
+  transactions: businessTransactions,
+  recipients: businessRecipients,
+  limits: {},
+  olderSpending: businessOlderSpending,
+};
+
+/** Stands in for the bank's own database. Resets when the app restarts. Screens never read it. */
+export const records = {
+  /** The open account. The other one waits in `parked`. */
+  ...personal,
+  parked: business,
   goals,
   goalTransactions,
   locks,
   circles,
   stocks,
-  limits,
   linkedAccount,
   autoPayments,
   trader,
@@ -47,6 +86,26 @@ export const records = {
   /** Finished payments by request id, so a repeat never pays twice. */
   sent: new Map<string, Transaction>(),
 };
+
+/** Swaps the open account, so every payment and page after this uses the other one. */
+export function openAccount(kind: AccountKind) {
+  if (records.account.kind === kind) return;
+  const { account, balance, transactions, recipients, limits, olderSpending, parked } = records;
+  Object.assign(records, parked);
+  records.parked = { account, balance, transactions, recipients, limits, olderSpending };
+}
+
+/** Does something in the account that holds a payment, then goes back to the open one. */
+export function inAccountOf<T>(transactionId: string, work: () => T): T {
+  const open = records.account.kind;
+  const { account, transactions } = records.parked;
+  if (transactions.some((t) => t.id === transactionId)) openAccount(account.kind);
+  try {
+    return work();
+  } finally {
+    openAccount(open);
+  }
+}
 
 /** Answers after a short wait, like a real server. */
 export const reply = <T>(value: T, ms = 500) =>

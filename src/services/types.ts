@@ -2,8 +2,13 @@ import { type Kobo } from '@/utils/money';
 
 export type PaymentStatus = 'successful' | 'pending' | 'failed' | 'reversed';
 
+export type AccountKind = 'personal' | 'business';
+
 export interface Account {
+  kind: AccountKind;
   firstName: string;
+  /** Name on the account, for receipts and statements. */
+  name: string;
   accountNumber: string;
   bankName: string;
   balance: Kobo;
@@ -108,7 +113,8 @@ export type BudgetId =
   | 'education'
   | 'ajo'
   | 'stocks'
-  | 'international';
+  | 'international'
+  | 'betting';
 
 export type BudgetLimits = Partial<Record<BudgetId, Kobo>>;
 
@@ -219,6 +225,7 @@ export type ServiceId =
   | 'stocks'
   | 'international'
   | 'electricity'
+  | 'betting'
   | 'tv'
   | 'savings'
   | 'autopay'

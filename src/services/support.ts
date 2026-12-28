@@ -2,7 +2,7 @@
 import { formatNaira } from '@/utils/money';
 
 import { UserError } from './errors';
-import { newReference, notify, records, reply } from './records';
+import { inAccountOf, newReference, notify, records, reply } from './records';
 import { type ChatMessage, type Dispute, type DisputeStatus } from './types';
 
 export const REASONS = [
@@ -102,7 +102,7 @@ export const support = {
     const found = records.disputes.find((d) => d.id === id);
     if (!found || found.status === 'resolved') return;
     const status = NEXT[found.status];
-    const outcome = status === 'resolved' ? resolve(found) : undefined;
+    const outcome = status === 'resolved' ? inAccountOf(found.transactionId, () => resolve(found)) : undefined;
     records.disputes = records.disputes.map((d) =>
       d.id === id ? { ...d, status, outcome, times: { ...d.times, [status]: Date.now() } } : d,
     );

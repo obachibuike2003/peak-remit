@@ -20,6 +20,7 @@ export const SERVICES: Service[] = [
   { id: 'international', label: "Int'l payment", about: 'Send money to other countries', href: '/pay/international' },
   { id: 'electricity', label: 'Electricity', about: 'Buy prepaid units or pay a bill', href: '/pay/electricity' },
   { id: 'tv', label: 'Cable TV', about: 'Renew your TV plan', href: '/pay/tv' },
+  { id: 'betting', label: 'Betting', about: 'Add money to your betting wallet', href: '/pay/betting' },
   { id: 'savings', label: 'Savings', about: 'Save for your goals', href: '/savings' },
   { id: 'locked-savings', label: 'Locked savings', about: 'Lock money until a date you pick', href: '/locked' },
   { id: 'autopay', label: 'Auto pay', about: 'Pay bills and people on time', href: '/autopay' },

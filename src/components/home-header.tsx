@@ -3,21 +3,24 @@ import { StyleSheet, View } from 'react-native';
 
 import { Bubble, Gloss, Icon, PressableScale, Text } from '@/components/ui';
 import { useTheme } from '@/hooks/use-theme';
+import { type AccountKind } from '@/services/types';
 import { hitTarget, radius } from '@/theme';
 
-export const HOME_VIEWS = ['Finance', 'Wallet'] as const;
-export type HomeView = (typeof HOME_VIEWS)[number];
+const KINDS: { kind: AccountKind; label: string }[] = [
+  { kind: 'personal', label: 'Personal' },
+  { kind: 'business', label: 'Business' },
+];
 
-/** Profile picture, Finance / Wallet switch and notifications bell. */
+/** Profile picture, Personal / Business switch and notifications bell. */
 export function HomeHeader({
-  view,
-  onView,
+  kind,
+  onKind,
   onProfile,
   onBell,
   unread,
 }: {
-  view: HomeView;
-  onView: (view: HomeView) => void;
+  kind: AccountKind;
+  onKind: (kind: AccountKind) => void;
   onProfile: () => void;
   onBell: () => void;
   /** Shows a dot on the bell. */
@@ -35,19 +38,19 @@ export function HomeHeader({
       <View
         accessibilityRole="tablist"
         style={[styles.switch, { backgroundColor: colors.brandTint }]}>
-        {HOME_VIEWS.map((name) => {
-          const on = name === view;
+        {KINDS.map((option) => {
+          const on = option.kind === kind;
           return (
             <PressableScale
-              key={name}
+              key={option.kind}
               accessibilityRole="tab"
-              accessibilityLabel={name}
+              accessibilityLabel={option.label}
               accessibilityState={{ selected: on }}
-              onPress={() => onView(name)}
+              onPress={() => onKind(option.kind)}
               style={styles.option}>
               {on ? <Gloss /> : null}
               <Text variant="label" color={on ? 'onBrand' : 'textPrimary'} chrome>
-                {name}
+                {option.label}
               </Text>
             </PressableScale>
           );

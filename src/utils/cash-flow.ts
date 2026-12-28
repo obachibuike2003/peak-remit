@@ -52,6 +52,7 @@ export const BUDGETS: { id: BudgetId; label: string; art: SpendingArt; covers: S
   { id: 'ajo', label: 'Ajo', art: 'ajo', covers: ['ajo'] },
   { id: 'stocks', label: 'Stocks', art: 'stocks', covers: ['stocks'] },
   { id: 'international', label: "Int'l payment", art: 'international', covers: ['international'] },
+  { id: 'betting', label: 'Betting', art: 'betting', covers: ['betting'] },
 ];
 
 type SpendingArt = ServiceId | 'money-out';
