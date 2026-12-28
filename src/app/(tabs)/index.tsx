@@ -6,6 +6,7 @@ import { AccountDetails } from '@/components/account-details';
 import { BalanceHero } from '@/components/balance-hero';
 import { FinanceView } from '@/components/finance-view';
 import { HomeHeader, type HomeView } from '@/components/home-header';
+import { PromoBanner } from '@/components/promo-banner';
 import { SectionHeading } from '@/components/section-heading';
 import { findService } from '@/components/service-catalog';
 import { ServiceGrid } from '@/components/service-grid';
@@ -83,6 +84,7 @@ export default function HomeScreen() {
 
         {view === 'Wallet' ? (
           <>
+            <PromoBanner />
             <SectionHeading
               title="Services"
               action="Customise"

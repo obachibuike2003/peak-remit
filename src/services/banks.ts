@@ -1,22 +1,73 @@
 export const HOME_BANK = 'Peak Remit';
 
+/** A to Z. */
 export const BANKS = [
   'Access Bank',
+  'ALAT by Wema',
+  'Carbon',
+  'Citibank',
   'Ecobank',
+  'FairMoney',
   'FCMB',
   'Fidelity Bank',
   'First Bank',
+  'Globus Bank',
   'GTBank',
+  'Jaiz Bank',
+  'Keystone Bank',
   'Kuda',
+  'Lotus Bank',
+  'MoMo PSB',
   'Moniepoint',
+  'Nomba',
   'OPay',
+  'Optimus Bank',
   'PalmPay',
+  'Parallex Bank',
   HOME_BANK,
   'Polaris Bank',
+  'PremiumTrust Bank',
+  'Providus Bank',
+  'Rubies',
+  'Signature Bank',
+  'SmartCash PSB',
+  'Sparkle',
   'Stanbic IBTC',
+  'Standard Chartered',
   'Sterling Bank',
+  'SunTrust Bank',
+  'TAJBank',
+  'Titan Trust Bank',
   'UBA',
   'Union Bank',
+  'Unity Bank',
+  'VFD (VBank)',
   'Wema Bank',
   'Zenith Bank',
 ];
+
+/** Shown first in the list. */
+export const POPULAR_BANKS = [
+  'OPay',
+  'PalmPay',
+  'Moniepoint',
+  'Kuda',
+  'Access Bank',
+  'GTBank',
+  'First Bank',
+  'UBA',
+  'Zenith Bank',
+];
+
+/** Other names people type when they search. */
+export const BANK_ALIASES: Record<string, string> = {
+  FCMB: 'First City Monument Bank',
+  GTBank: 'Guaranty Trust Bank GTB GTCO',
+  UBA: 'United Bank for Africa',
+  'First Bank': 'FBN',
+  Moniepoint: 'Monie point',
+  'MoMo PSB': 'MTN',
+  Nomba: 'Nombank',
+  OPay: 'Paycom',
+  'SmartCash PSB': 'Airtel',
+};

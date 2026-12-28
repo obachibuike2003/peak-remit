@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { type ReactNode, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { Icon, type IconName, Input, PressableScale, Sheet, Text } from '@/components/ui';
@@ -9,6 +9,8 @@ export interface PickerOption {
   value: string;
   label: string;
   detail?: string;
+  /** Other words that find it in the search. Not shown. */
+  keywords?: string;
 }
 
 /** Looks like an input and opens a list. Long lists get a search box. */
@@ -20,6 +22,8 @@ export function PickerField({
   value,
   onChange,
   error,
+  picture,
+  popular,
 }: {
   label: string;
   /** Also the title of the list, such as "Choose a bank". */
@@ -29,17 +33,25 @@ export function PickerField({
   value: string;
   onChange: (value: string) => void;
   error?: string;
+  /** Draws a logo for a value, in place of the icon. */
+  picture?: (value: string, size: number) => ReactNode;
+  /** A grid of common choices above the full list. */
+  popular?: { title: string; rest: string; values: string[] };
 }) {
   const { colors } = useTheme();
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState('');
   const chosen = options.find((o) => o.value === value);
   const query = search.trim().toLowerCase();
-  const found = options.filter((o) => `${o.label} ${o.detail ?? ''}`.toLowerCase().includes(query));
+  const found = options.filter((o) => `${o.label} ${o.detail ?? ''} ${o.keywords ?? ''}`.toLowerCase().includes(query));
 
   const close = () => {
     setOpen(false);
     setSearch('');
+  };
+  const choose = (next: string) => {
+    onChange(next);
+    close();
   };
 
   return (
@@ -56,6 +68,7 @@ export function PickerField({
             borderColor: error ? colors.danger : colors.borderStrong,
           },
         ]}>
+        {chosen && picture ? picture(chosen.value, 32) : null}
         <Text
           color={chosen ? 'textPrimary' : 'textSecondary'}
           numberOfLines={1}
@@ -76,6 +89,31 @@ export function PickerField({
             autoCorrect={false}
           />
         ) : null}
+        {popular && !query ? (
+          <>
+            <Text variant="label" color="textSecondary">
+              {popular.title}
+            </Text>
+            <View style={styles.grid}>
+              {popular.values.map((name) => (
+                <PressableScale
+                  key={name}
+                  accessibilityLabel={name}
+                  accessibilityState={{ selected: name === value }}
+                  onPress={() => choose(name)}
+                  style={styles.tile}>
+                  {picture?.(name, 48)}
+                  <Text variant="caption" center chrome numberOfLines={1}>
+                    {name}
+                  </Text>
+                </PressableScale>
+              ))}
+            </View>
+            <Text variant="label" color="textSecondary">
+              {popular.rest}
+            </Text>
+          </>
+        ) : null}
         <View style={options.length > 8 && styles.list}>
           {found.map((option) => (
             <PressableScale
@@ -84,12 +122,9 @@ export function PickerField({
                 option.detail ? `${option.label}, ${option.detail}` : option.label
               }
               accessibilityState={{ selected: option.value === value }}
-              onPress={() => {
-                onChange(option.value);
-                close();
-              }}
+              onPress={() => choose(option.value)}
               style={[styles.option, { borderBottomColor: colors.border }]}>
-              <Icon name={icon} size={20} color="brandInk" />
+              {picture ? picture(option.value, 40) : <Icon name={icon} size={20} color="brandInk" />}
               <Text style={styles.grow}>{option.label}</Text>
               {option.detail ? (
                 <Text variant="caption" color="textSecondary">
@@ -132,9 +167,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 1,
+    gap: spacing.md,
     borderRadius: radius.md,
     paddingHorizontal: spacing.lg,
   },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', rowGap: spacing.lg },
+  tile: { width: '33.33%', alignItems: 'center', gap: spacing.xs, minHeight: hitTarget },
   grow: { flex: 1 },
   list: { minHeight: 320 },
   option: {

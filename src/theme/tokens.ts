@@ -43,6 +43,13 @@ export const lightColors = {
   control: '#FFFFFF',
   controlInk: '#E8102E',
 
+  /** Near-black banner on Home, the same in both modes apart from its base. */
+  promo: '#141414',
+  promoDeep: '#070707',
+  promoFill: 'rgba(255,255,255,0.16)',
+  promoLine: 'rgba(255,255,255,0.16)',
+  promoMuted: 'rgba(255,255,255,0.82)',
+
   success: '#0B7A3B',
   successTint: '#E5F4EB',
   warning: '#8F5500',
@@ -88,6 +95,12 @@ export const darkColors: ColorTokens = {
   bubbleEdge: '#4A161F',
   control: '#FFFFFF',
   controlInk: '#E8102E',
+
+  promo: '#1D1D20',
+  promoDeep: '#0E0E10',
+  promoFill: 'rgba(255,255,255,0.16)',
+  promoLine: 'rgba(255,255,255,0.16)',
+  promoMuted: 'rgba(255,255,255,0.82)',
 
   success: '#4CC98A',
   successTint: '#12291D',
