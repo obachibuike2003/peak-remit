@@ -366,12 +366,26 @@ export interface Rewards {
   collected: Kobo;
 }
 
-export type Tier = 1 | 2 | 3;
+/** Personal accounts stop at 3. Business accounts go up to 5. */
+export type Tier = 1 | 2 | 3 | 4 | 5;
+
+/** What the business has told us. CAC and tax numbers are never kept. */
+export interface BusinessDetails {
+  tier: Tier;
+  name?: string;
+  type?: string;
+  work?: string;
+  address?: string;
+  owner?: string;
+  /** Percent of the business. */
+  share?: number;
+}
 
 export interface Profile {
   name: string;
   /** Partly hidden. */
   phone: string;
+  /** The level of the open account. */
   tier: Tier;
   /** No money can leave while this is on. */
   frozen: boolean;
@@ -392,7 +406,7 @@ export interface Device {
 
 export interface Notice {
   id: string;
-  kind: 'money' | 'card' | 'help' | 'reward' | 'safety' | 'escrow' | 'sale';
+  kind: 'money' | 'card' | 'help' | 'reward' | 'safety' | 'escrow' | 'sale' | 'business';
   title: string;
   body: string;
   at: number;

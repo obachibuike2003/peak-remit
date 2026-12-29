@@ -31,6 +31,7 @@ import {
   type Account,
   type AccountKind,
   type BudgetLimits,
+  type BusinessDetails,
   type Notice,
   type Party,
   type Transaction,
@@ -87,6 +88,8 @@ export const records = {
   messages,
   notices,
   profile,
+  /** The owner has passed the first checks, so the business starts on Level 2. */
+  business: { tier: 2 } as BusinessDetails,
   /** Finished payments by request id, so a repeat never pays twice. */
   sent: new Map<string, Transaction>(),
 };

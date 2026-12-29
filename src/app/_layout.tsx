@@ -80,6 +80,7 @@ export default function RootLayout() {
                 <Stack.Screen name="bot/connect" options={{ title: 'Connect Bybit' }} />
                 <Stack.Screen name="bot/pin" options={{ title: 'Enter your PIN' }} />
                 <Stack.Screen name="bot/fix" options={{ title: 'Fix and pay' }} />
+                <Stack.Screen name="account/business" options={{ title: 'Business details' }} />
                 <Stack.Screen name="sales/index" options={{ title: 'Orders to deliver' }} />
                 <Stack.Screen name="sales/[id]" options={{ title: "Buyer's order" }} />
                 <Stack.Screen name="bot/pay" options={{ title: 'Enter your PIN' }} />

@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
@@ -8,15 +9,15 @@ import { useAct } from '@/hooks/use-act';
 import { useTheme } from '@/hooks/use-theme';
 import { profile } from '@/services/profile';
 import { useProfile } from '@/services/queries';
-import { TIERS } from '@/services/tiers';
-import { type Tier } from '@/services/types';
+import { levelsOf } from '@/services/tiers';
+import { useSession } from '@/store/session';
 import { radius, spacing } from '@/theme';
 import { formatNaira } from '@/utils/money';
 
-const LEVELS: Tier[] = [1, 2, 3];
-
 export default function TierScreen() {
   const { colors } = useTheme();
+  const kind = useSession((s) => s.accountKind);
+  const levels = levelsOf(kind);
   const { data, isError, refetch } = useProfile();
   const act = useAct();
   const [open, setOpen] = useState(false);
@@ -36,8 +37,7 @@ export default function TierScreen() {
         <Skeleton height={330} round={radius.card} />
       ) : (
         <>
-          {LEVELS.map((level) => {
-            const { name, dayLimit, needs } = TIERS[level];
+          {levels.map(({ tier: level, name, dayLimit, needs }) => {
             const done = level <= data.tier;
             const current = level === data.tier;
             return (
@@ -68,8 +68,13 @@ export default function TierScreen() {
               </Card>
             );
           })}
-          {data.tier < 3 ? (
-            <Button label="Upgrade to Level 3" onPress={() => setOpen(true)} />
+          {data.tier < levels.length ? (
+            <Button
+              label={`Upgrade to Level ${data.tier + 1}`}
+              onPress={() =>
+                kind === 'business' ? router.push('/account/business') : setOpen(true)
+              }
+            />
           ) : (
             <Text color="textSecondary" center>
               You are on the highest level.

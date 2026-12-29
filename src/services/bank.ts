@@ -10,7 +10,7 @@ import { UserError } from './errors';
 import { madeUpName, newReference, openAccount, records, reply } from './records';
 import { rewardsReady } from './rewards-rules';
 import { addCard } from './cards-rules';
-import { TIERS } from './tiers';
+import { levelOf } from './tiers';
 import {
   type Account,
   type AccountKind,
@@ -47,12 +47,14 @@ export const sentToday = (): Kobo =>
 
 /** The rules for every payment out: the account is not frozen, and the daily limit is kept. */
 function checkCanSend(amount: Kobo, service?: string) {
-  const { frozen, tier } = records.profile;
+  const { kind } = records.account;
+  const { frozen } = records.profile;
+  const { tier } = kind === 'business' ? records.business : records.profile;
   if (frozen) {
     throw new UserError('Your account is frozen. Open Profile, then Security, to unfreeze it.');
   }
   if (service && SAVED.includes(service)) return;
-  const left = TIERS[tier].dayLimit - sentToday();
+  const left = levelOf(kind, tier).dayLimit - sentToday();
   if (amount > left) {
     throw new UserError(
       `You can send ${formatNaira(Math.max(0, left), { trimZeros: true })} more today. Upgrade your account in Profile to send more.`,

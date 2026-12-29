@@ -10,7 +10,7 @@ import { useTheme } from '@/hooks/use-theme';
 import { useWhileFocused } from '@/hooks/use-while-focused';
 import { CARD_PRICE } from '@/services/cards';
 import { REWARD } from '@/services/rewards-rules';
-import { TIERS } from '@/services/tiers';
+import { topLevel } from '@/services/tiers';
 import { type AccountKind } from '@/services/types';
 import { elevation, hitTarget, radius, spacing } from '@/theme';
 import { formatNaira, type Kobo } from '@/utils/money';
@@ -32,11 +32,21 @@ interface Promo {
 const ALL: Promo[] = [
   {
     tag: 'HIGHER LIMITS',
-    title: `Send up to ${naira(TIERS[3].dayLimit)} a day`,
+    title: `Send up to ${naira(topLevel('personal').dayLimit)} a day`,
     body: 'Move to Level 3 with proof of address.',
     button: 'See levels',
     icon: 'rocket-outline',
     to: '/account/tier',
+    only: 'personal',
+  },
+  {
+    tag: 'HIGHER LIMITS',
+    title: `Send up to ${naira(topLevel('business').dayLimit)} a day`,
+    body: 'Add your business details to reach Level 5.',
+    button: 'Add details',
+    icon: 'rocket-outline',
+    to: '/account/business',
+    only: 'business',
   },
   {
     tag: 'REWARDS',

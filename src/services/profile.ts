@@ -2,7 +2,14 @@ import { records, reply } from './records';
 import { type Device, type Notice, type Profile } from './types';
 
 export const profile = {
-  get: (): Promise<Profile> => reply({ ...records.profile }, 250),
+  get: (): Promise<Profile> =>
+    reply(
+      {
+        ...records.profile,
+        tier: records.account.kind === 'business' ? records.business.tier : records.profile.tier,
+      },
+      250,
+    ),
   async setFrozen(frozen: boolean) {
     await reply(null, 500);
     records.profile = { ...records.profile, frozen };
@@ -19,11 +26,12 @@ export const profile = {
     records.devices = records.devices.filter((d) => d.current || d.id !== id);
   },
 
-  /** Newest first. */
-  /** News about buyers' orders shows only while the business account is open. */
+  /** Newest first. News about the business shows only while the business account is open. */
   getNotices: (): Promise<Notice[]> =>
     reply(
-      records.notices.filter((n) => n.kind !== 'sale' || records.account.kind === 'business'),
+      records.notices.filter(
+        (n) => records.account.kind === 'business' || (n.kind !== 'sale' && n.kind !== 'business'),
+      ),
       300,
     ),
   async readNotices() {

@@ -11,7 +11,7 @@ import { TabScreen } from '@/components/tab-screen';
 import { Bubble, Button, Card, LoadError, Sheet, Skeleton, Text } from '@/components/ui';
 import { bank } from '@/services/bank';
 import { useAccount, useProfile, useSales, useTrader } from '@/services/queries';
-import { TIERS } from '@/services/tiers';
+import { levelOf } from '@/services/tiers';
 import { usePreferences } from '@/store/preferences';
 import { useSession } from '@/store/session';
 import { radius, spacing } from '@/theme';
@@ -67,7 +67,7 @@ export default function ProfileScreen() {
         <MenuRow
           icon="ribbon-outline"
           title="Account level"
-          side={data ? TIERS[data.tier].name : undefined}
+          side={data ? levelOf(business ? 'business' : 'personal', data.tier).name : undefined}
           onPress={() => router.push('/account/tier')}
         />
         <MenuRow
@@ -85,6 +85,12 @@ export default function ProfileScreen() {
 
       {business ? (
         <Menu title="Business">
+          <MenuRow
+            icon="briefcase-outline"
+            title="Business details"
+            detail="Add them to reach Level 5"
+            onPress={() => router.push('/account/business')}
+          />
           <MenuRow
             icon="bot-outline"
             title="P2P autopay"

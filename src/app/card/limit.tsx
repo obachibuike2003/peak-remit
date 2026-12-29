@@ -12,7 +12,7 @@ import { Button } from '@/components/ui';
 import { useOnline } from '@/hooks/use-online';
 import { cards } from '@/services/cards';
 import { useCard, useProfile } from '@/services/queries';
-import { TIERS } from '@/services/tiers';
+import { levelOf } from '@/services/tiers';
 import { formatNaira, type Kobo, parseNaira } from '@/utils/money';
 import { amountText } from '@/utils/schema';
 
@@ -29,7 +29,7 @@ export default function CardLimitScreen() {
     resolver: zodResolver(schema),
     defaultValues: { amount: '' },
   });
-  const most = profile && TIERS[profile.tier].dayLimit;
+  const most = profile && levelOf('personal', profile.tier).dayLimit;
 
   const next = handleSubmit(({ amount }) => {
     const kobo = parseNaira(amount) ?? 0;
