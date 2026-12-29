@@ -34,6 +34,7 @@ import {
   type BusinessDetails,
   type Notice,
   type Party,
+  type SpendSave,
   type Transaction,
 } from './types';
 
@@ -45,6 +46,7 @@ interface Ledger {
   recipients: Party[];
   limits: BudgetLimits;
   olderSpending: number[];
+  spendSave: SpendSave;
 }
 
 const personal: Ledger = {
@@ -54,6 +56,7 @@ const personal: Ledger = {
   recipients,
   limits,
   olderSpending,
+  spendSave: { on: false, percent: 5, saved: 0 },
 };
 
 const business: Ledger = {
@@ -63,6 +66,7 @@ const business: Ledger = {
   recipients: businessRecipients,
   limits: {},
   olderSpending: businessOlderSpending,
+  spendSave: { on: false, percent: 5, saved: 0 },
 };
 
 /** Stands in for the bank's own database. Resets when the app restarts. Screens never read it. */
@@ -74,6 +78,8 @@ export const records = {
   goalTransactions,
   locks,
   circles,
+  /** The ID check for public ajo circles is done. */
+  ajoChecked: false,
   stocks,
   linkedAccount,
   autoPayments,
@@ -97,9 +103,18 @@ export const records = {
 /** Swaps the open account, so every payment and page after this uses the other one. */
 export function openAccount(kind: AccountKind) {
   if (records.account.kind === kind) return;
-  const { account, balance, transactions, recipients, limits, olderSpending, parked } = records;
+  const { account, balance, transactions, recipients, limits, olderSpending, spendSave, parked } =
+    records;
   Object.assign(records, parked);
-  records.parked = { account, balance, transactions, recipients, limits, olderSpending };
+  records.parked = {
+    account,
+    balance,
+    transactions,
+    recipients,
+    limits,
+    olderSpending,
+    spendSave,
+  };
 }
 
 /** Does something in the account that holds a payment, then goes back to the open one. */

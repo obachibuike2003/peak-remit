@@ -37,7 +37,8 @@ tabs (5): Home, Payments, Cards, Ajo (Personal) or Bot (Business), Profile
   cards       Cards     -> card/[id] -> card/limit, card/replace; card/new
   bot         Bot       -> bot/connect, bot/pin (turns it on), bot/fix, bot/pay (USDT on Bybit, acted out; Orders, Insights, Transfers and Settings switch inside the tab)
 autopay       (from All services) -> autopay/[id], autopay/send, and the pay/ forms with auto=1
-savings       (from All services) -> goal/[id], goal/new
+savings       (from All services) -> goal/[id], goal/new, spend-save
+spend-save    (Home icon) -> spend-save/out. Off at first. After a successful payment, 1, 2, 5 or 10% moves to a pot (`services/spend-save.ts`). Each account has its own pot
   profile     Profile   -> account/tier, account/security -> account/change-code, notifications/settings,
                            support -> support/chat, support/report, support/dispute/[id]; invite
   Home bell             -> notifications
@@ -51,9 +52,9 @@ pay           airtime, data, electricity, tv, education, flights, international,
               review, pin, result. Goals, locks, ajo and stocks use the same three pages
 transactions, transaction/[id], receipt/[id], statement
 goal/[id], goal/new, goal/move (in or out), goal/auto, locked, locked/new, budget
-ajo, ajo/[id], ajo/new
+ajo (My circles | Join public), ajo/[id], ajo/new (private or public), ajo/join/[id], ajo/verify
 stocks, stocks/[ticker], stocks/trade
-services (every service icon), customize (pick up to 7 icons for Home)
+services (every service icon), customize (pick up to 11 icons for Home, three rows with More)
 card/[id] -> card/limit, card/replace; card/new
 support, report, dispute/[id], referrals
 ```

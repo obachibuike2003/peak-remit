@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 
+import { ajo } from './ajo';
 import { bank } from './bank';
 import { autopay } from './autopay';
 import { business } from './business';
@@ -10,6 +11,7 @@ import { profile } from './profile';
 import { rewards } from './rewards';
 import { sales } from './sales';
 import { savings } from './savings';
+import { spendSave } from './spend-save';
 import { support } from './support';
 import { trader } from './trader';
 
@@ -68,10 +70,19 @@ export const useBotOrders = (live = false) =>
 
 export const useLocks = () => useQuery({ queryKey: ['locks'], queryFn: savings.getLocks });
 
-export const useCircles = () => useQuery({ queryKey: ['circles'], queryFn: savings.getCircles });
+export const useSpendSave = () =>
+  useQuery({ queryKey: ['spend-save'], queryFn: spendSave.get });
+
+export const useCircles = () => useQuery({ queryKey: ['circles'], queryFn: ajo.getMine });
+
+export const usePublicCircles = () =>
+  useQuery({ queryKey: ['circles', 'public'], queryFn: ajo.getPublic });
+
+export const useAjoChecked = () =>
+  useQuery({ queryKey: ['ajo-checked'], queryFn: ajo.getChecked });
 
 export const useCircle = (id: string) =>
-  useQuery({ queryKey: ['circles', id], queryFn: () => savings.getCircle(id) });
+  useQuery({ queryKey: ['circles', 'one', id], queryFn: () => ajo.get(id) });
 
 export const useLimits = () => useQuery({ queryKey: ['limits'], queryFn: bank.getLimits });
 

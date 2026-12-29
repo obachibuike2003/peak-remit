@@ -88,6 +88,7 @@ export function PaymentResult({
           items={[
             { label: 'Amount', value: formatNaira(Math.abs(data.amount)) },
             { label: nameLabel, value: data.title },
+            ...(data.saved ? [{ label: 'Saved for you', value: formatNaira(data.saved) }] : []),
             { label: 'Reference', value: data.reference },
           ]}
         />

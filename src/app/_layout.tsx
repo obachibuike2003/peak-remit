@@ -73,6 +73,8 @@ export default function RootLayout() {
                 options={{ title: 'Payment result', gestureEnabled: false }}
               />
               <Stack.Screen name="savings" options={{ title: 'Savings' }} />
+              <Stack.Screen name="spend-save/index" options={{ title: 'Spend and save' }} />
+              <Stack.Screen name="spend-save/out" options={{ title: 'Take money out' }} />
               <Stack.Screen name="autopay/index" options={{ title: 'Auto pay' }} />
               <Stack.Screen name="autopay/send" options={{ title: 'Send money again and again' }} />
               <Stack.Screen name="autopay/[id]" options={{ title: 'Auto payment' }} />
@@ -95,6 +97,8 @@ export default function RootLayout() {
               <Stack.Screen name="escrow/[id]" options={{ title: 'Your order' }} />
               <Stack.Screen name="budget" options={{ title: 'Budget' }} />
               <Stack.Screen name="ajo/[id]" options={{ title: 'Ajo circle' }} />
+              <Stack.Screen name="ajo/join/[id]" options={{ title: 'Join a circle' }} />
+              <Stack.Screen name="ajo/verify" options={{ title: 'Check your ID' }} />
               <Stack.Screen name="ajo/new" options={{ title: 'Start a circle' }} />
               <Stack.Screen name="stocks/index" options={{ title: 'Stocks' }} />
               <Stack.Screen name="stocks/[ticker]" options={{ title: 'Stock' }} />

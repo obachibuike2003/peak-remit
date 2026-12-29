@@ -1,11 +1,10 @@
-/** Goals, locked savings and ajo. Fake, like everything in this folder. */
+/** Goals and locked savings. Fake, like everything in this folder. */
 import { lastMonths, timeLeft } from '@/utils/date';
 import { type Kobo } from '@/utils/money';
 
 import { goals as firstGoals } from './fake-data';
 import { records, reply } from './records';
 import {
-  type AjoCircle,
   type AutoSave,
   type Goal,
   type GoalKind,
@@ -65,35 +64,4 @@ export const savings = {
   },
 
   getLocks: (): Promise<Lock[]> => reply(records.locks),
-
-  getCircles: (): Promise<AjoCircle[]> => reply(records.circles),
-  async getCircle(id: string): Promise<AjoCircle> {
-    await reply(null, 300);
-    const circle = records.circles.find((c) => c.id === id);
-    if (!circle) throw new Error('Circle not found');
-    return circle;
-  },
-  async createCircle(input: {
-    name: string;
-    amount: Kobo;
-    every: AjoCircle['every'];
-    people: number;
-  }): Promise<AjoCircle> {
-    await reply(null, 700);
-    const now = Date.now();
-    const circle: AjoCircle = {
-      id: `c${now}`,
-      name: input.name,
-      amount: input.amount,
-      every: input.every,
-      members: Array.from({ length: input.people }, (_, i) =>
-        i === 0 ? { name: 'You', you: true } : {},
-      ),
-      round: 1,
-      paid: false,
-      code: `AJO-${String(now).slice(-4)}`,
-    };
-    records.circles = [circle, ...records.circles];
-    return circle;
-  },
 };

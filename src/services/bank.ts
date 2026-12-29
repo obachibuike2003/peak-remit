@@ -10,6 +10,7 @@ import { UserError } from './errors';
 import { madeUpName, newReference, openAccount, records, reply } from './records';
 import { rewardsReady } from './rewards-rules';
 import { addCard } from './cards-rules';
+import { saveFrom } from './spend-save';
 import { levelOf } from './tiers';
 import {
   type Account,
@@ -31,7 +32,7 @@ export function feeFor(bank: string, amount: Kobo): Kobo {
   return amount <= 50_000_00 ? 25_00 : 50_00;
 }
 
-const SAVED = ['savings', 'locked-savings'];
+const SAVED = ['savings', 'locked-savings', 'spend-save'];
 
 /** Money sent today, without money moved to the person's own savings. */
 export const sentToday = (): Kobo =>
@@ -143,6 +144,8 @@ export const bank = {
     records.transactions = [transaction, ...records.transactions];
     if (!same(to, records.linkedAccount)) {
       records.recipients = [to, ...records.recipients.filter((p) => !same(p, to))];
+      // Moving money to your own bank is not spending, so it is not saved from.
+      saveFrom(transaction);
     }
     return transaction;
   },
@@ -166,6 +169,9 @@ export const bank = {
     const stock =
       effect?.kind === 'stock' ? records.stocks.find((s) => s.ticker === effect.ticker) : undefined;
     if (!out && goal && amount > goal.saved) throw new UserError('This goal does not have that much.');
+    if (effect?.kind === 'spend-save' && amount > records.spendSave.saved) {
+      throw new UserError(`You have saved ${formatNaira(records.spendSave.saved)}.`);
+    }
     if (!out && stock && effect?.kind === 'stock' && -effect.units > stock.units) {
       throw new UserError(`You own ${stock.units} units.`);
     }
@@ -201,6 +207,7 @@ export const bank = {
     };
     records.sent.set(requestId, transaction);
     records.transactions = [transaction, ...records.transactions];
+    saveFrom(transaction);
     return transaction;
   },
 
@@ -247,6 +254,9 @@ function applyEffect({ effect, amount, direction }: OrderRequest['order'], trans
     ];
   } else if (effect?.kind === 'ajo') {
     records.circles = records.circles.map((c) => (c.id === effect.id ? { ...c, paid: true } : c));
+  } else if (effect?.kind === 'spend-save') {
+    const { spendSave } = records;
+    records.spendSave = { ...spendSave, saved: spendSave.saved - amount };
   } else if (effect?.kind === 'reward') {
     records.friends = records.friends.map((f) =>
       f.status === 'ready' ? { ...f, status: 'paid' } : f,

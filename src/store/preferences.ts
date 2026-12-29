@@ -5,8 +5,8 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 
 import { type ServiceId } from '@/services/types';
 
-/** Seven icons plus "More" make two rows of four on Home. */
-export const MAX_HOME_SERVICES = 7;
+/** Eleven icons plus "More" make three rows of four on Home. */
+export const MAX_HOME_SERVICES = 11;
 
 export const DEFAULT_HOME_SERVICES: ServiceId[] = [
   'airtime',
@@ -14,9 +14,24 @@ export const DEFAULT_HOME_SERVICES: ServiceId[] = [
   'flights',
   'ajo',
   'education',
+  'spend-save',
   'stocks',
   'international',
+  'escrow',
+  'electricity',
+  'tv',
 ];
+
+/** The icons Home started with before Spend and save was added. */
+const FIRST_DEFAULT = 'airtime,data,flights,ajo,education,stocks,international';
+
+/** Gives people who already use the app the new icon. Icons they picked themselves stay. */
+function addSpendSave(picked: ServiceId[]): ServiceId[] {
+  if (picked.join() === FIRST_DEFAULT) return DEFAULT_HOME_SERVICES;
+  if (picked.includes('spend-save')) return picked;
+  const place = picked.indexOf('education') + 1 || picked.length;
+  return [...picked.slice(0, place), 'spend-save', ...picked.slice(place)];
+}
 
 export interface Alerts {
   money: boolean;
@@ -71,6 +86,12 @@ export const usePreferences = create<Preferences>()(
     }),
     {
       name: 'peak-remit-preferences',
+      version: 1,
+      migrate: (old, version) => {
+        const saved = old as Preferences;
+        if (version > 0 || !saved.homeServices) return saved;
+        return { ...saved, homeServices: addSpendSave(saved.homeServices) };
+      },
       storage: createJSONStorage(() => AsyncStorage),
       partialize: ({ alerts, balanceHidden, biometric, darkMode, homeServices, knownDevice }) => ({
         alerts,

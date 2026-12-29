@@ -34,6 +34,7 @@ const ICONS = {
   home: 'home-outline',
   more: 'grid-outline',
   savings: 'wallet-outline',
+  'spend-save': 'bag-add-outline',
   autopay: 'repeat-outline',
   usdt: 'swap-vertical-outline',
   other: 'star-outline',

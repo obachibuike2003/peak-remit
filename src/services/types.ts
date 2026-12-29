@@ -43,6 +43,13 @@ export interface AutoSave {
   every: Every;
 }
 
+/** Saves a part of each payment. */
+export interface SpendSave {
+  on: boolean;
+  percent: number;
+  saved: Kobo;
+}
+
 /** Money that cannot be touched until a date. */
 export interface Lock {
   id: string;
@@ -68,6 +75,11 @@ export interface AjoCircle {
   paid: boolean;
   /** For inviting others. */
   code: string;
+  /** Public: it is in the list and anyone with an ID check can join. */
+  open?: boolean;
+  /** Who started it. */
+  host?: string;
+  about?: string;
 }
 
 export interface Stock {
@@ -133,6 +145,8 @@ export type Effect =
   | { kind: 'stock'; ticker: string; units: number }
   /** A new card. `replaces` stops the old one at once. */
   | { kind: 'card'; card: CardKind; name: string; replaces?: string }
+  /** Money leaving the Spend and save pot. */
+  | { kind: 'spend-save' }
   /** Invite rewards moving to the main balance. */
   | { kind: 'reward' }
   | { kind: 'codes'; label: string; count: number; digits: number };
@@ -236,7 +250,8 @@ export type ServiceId =
   | 'usdt'
   | 'locked-savings'
   | 'budget'
-  | 'invite';
+  | 'invite'
+  | 'spend-save';
 
 /** Someone's bank account. */
 export interface Party {
@@ -267,6 +282,8 @@ export interface Transaction {
   /** What it was for. Transfers have none. */
   service?: ServiceId;
   goalId?: string;
+  /** What Spend and save put aside because of this payment. */
+  saved?: Kobo;
   /** Extra details, such as the meter number. */
   lines?: Line[];
   /** Things to copy, such as an electricity token. */
@@ -406,7 +423,7 @@ export interface Device {
 
 export interface Notice {
   id: string;
-  kind: 'money' | 'card' | 'help' | 'reward' | 'safety' | 'escrow' | 'sale' | 'business';
+  kind: 'money' | 'card' | 'help' | 'reward' | 'safety' | 'escrow' | 'sale' | 'business' | 'ajo';
   title: string;
   body: string;
   at: number;

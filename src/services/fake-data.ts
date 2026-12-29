@@ -231,6 +231,9 @@ export const locks: Lock[] = [
   },
 ];
 
+/** People in the order they get paid. Null is an open place. */
+const places = (...names: (string | null)[]) => names.map((name) => (name ? { name } : {}));
+
 export const circles: AjoCircle[] = [
   {
     id: 'office',
@@ -262,6 +265,85 @@ export const circles: AjoCircle[] = [
     round: 6,
     paid: true,
     code: 'FAM-1960',
+  },
+  // Joined with a code.
+  {
+    id: 'sisters',
+    name: 'Sisters savings',
+    about: 'Old school friends',
+    amount: naira(15_000),
+    every: 'month',
+    host: 'Halima Musa',
+    members: places('Halima Musa', null, 'Amara Eze', null, 'Zainab Lawal'),
+    round: 1,
+    paid: false,
+    code: 'SIS-2468',
+  },
+  // Public, so members show by first name and one letter.
+  {
+    id: 'traders',
+    name: 'Balogun market traders',
+    about: 'Traders saving for new stock',
+    amount: naira(20_000),
+    every: 'week',
+    open: true,
+    host: 'Kunle L.',
+    members: places('Ngozi E.', 'Segun O.', null, 'Fatima I.', 'Uche N.', null, null, 'Kunle L.'),
+    round: 1,
+    paid: false,
+    code: 'BAL-7310',
+  },
+  {
+    id: 'rent',
+    name: 'Rent savers Lagos',
+    about: 'Get your rent money in one go',
+    amount: naira(50_000),
+    every: 'month',
+    open: true,
+    host: 'Ifeoma O.',
+    members: places('Tunde B.', null, 'Sade B.', 'Emeka N.', 'Zainab L.', null, 'Chidi A.', 'Halima D.', 'Bola S.', 'Ifeoma O.'),
+    round: 1,
+    paid: false,
+    code: 'REN-5528',
+  },
+  {
+    id: 'students',
+    name: 'Campus savers',
+    about: 'Small money for students',
+    amount: naira(2_000),
+    every: 'week',
+    open: true,
+    host: 'David A.',
+    members: places('Joy O.', null, null, 'Musa T.', null, 'David A.'),
+    round: 1,
+    paid: false,
+    code: 'CAM-1204',
+  },
+  {
+    id: 'food',
+    name: 'Foodstuff group',
+    about: 'Buy food in bulk when it is your turn',
+    amount: naira(10_000),
+    every: 'month',
+    open: true,
+    host: 'Bisi A.',
+    members: places('Rita U.', 'Kemi A.', 'Ibrahim D.', null, 'Bisi A.'),
+    round: 1,
+    paid: false,
+    code: 'FOO-3391',
+  },
+  {
+    id: 'drivers',
+    name: 'Riders and drivers',
+    about: 'For repairs, tyres and papers',
+    amount: naira(5_000),
+    every: 'week',
+    open: true,
+    host: 'Sunday E.',
+    members: places('Abdul K.', null, 'Femi J.', null, 'Peter N.', null, 'Sunday E.'),
+    round: 1,
+    paid: false,
+    code: 'RID-8842',
   },
 ];
 

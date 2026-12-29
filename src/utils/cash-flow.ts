@@ -14,7 +14,7 @@ export interface CashFlow {
   spending: { id: SpendingId; amount: Kobo }[];
 }
 
-const STILL_YOURS: ServiceId[] = ['savings', 'locked-savings', 'usdt'];
+const STILL_YOURS: ServiceId[] = ['savings', 'locked-savings', 'spend-save', 'usdt'];
 
 /** Failed and reversed payments did not move money, so they are left out. */
 export function cashFlow(transactions: Transaction[]): CashFlow {

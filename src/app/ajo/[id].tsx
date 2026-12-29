@@ -1,15 +1,19 @@
-import { useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { Members } from '@/components/ajo/members';
 import { Codes } from '@/components/codes';
+import { DemoNote } from '@/components/demo-note';
 import { DetailScreen } from '@/components/detail-screen';
 import { FormError } from '@/components/form-error';
 import { TotalCard } from '@/components/total-card';
-import { Button, Card, Icon, LoadError, Skeleton, Text } from '@/components/ui';
+import { Button, Icon, LoadError, Sheet, Skeleton, Text } from '@/components/ui';
+import { useAct } from '@/hooks/use-act';
 import { useOnline } from '@/hooks/use-online';
 import { useCheckout } from '@/hooks/use-order-form';
 import { useTheme } from '@/hooks/use-theme';
+import { ajo } from '@/services/ajo';
 import { errorMessage } from '@/services/errors';
 import { useCircle } from '@/services/queries';
 import { type AjoCircle } from '@/services/types';
@@ -41,6 +45,19 @@ function CircleBody({ circle }: { circle: AjoCircle }) {
   const { members, round, every, amount, name } = circle;
   const full = members.every((m) => m.name);
   const taker = members[round - 1];
+  const act = useAct();
+  const [leaving, setLeaving] = useState(false);
+  const yours = circle.host === 'You';
+  const stay = () => {
+    act.clear();
+    setLeaving(false);
+  };
+  const leave = () =>
+    act.run('leave', async () => {
+      await ajo.leave(circle.id);
+      setLeaving(false);
+      router.back();
+    });
 
   const pay = async () => {
     setBusy(true);
@@ -99,49 +116,42 @@ function CircleBody({ circle }: { circle: AjoCircle }) {
       ) : (
         <>
           <Codes codes={[{ label: 'Invite code', value: circle.code }]} />
-          <Text color="textSecondary">Send this code to the people you want in your circle.</Text>
+          <Text color="textSecondary">
+            {circle.open
+              ? 'People can find this circle in the public list, or you can send them this code.'
+              : 'Send this code to the people you want in your circle.'}
+          </Text>
         </>
       )}
 
-      <Text variant="heading" accessibilityRole="header">
-        Who takes when
-      </Text>
-      <Card style={styles.card}>
-        {members.map((member, i) => {
-          const turn = i + 1;
-          const state = !full ? '' : turn < round ? 'Taken' : turn === round ? 'Now' : 'Waiting';
-          return (
-            <View
-              key={turn}
-              accessible
-              accessibilityLabel={`${turn}. ${member.name ?? 'Open place'}. ${state}`}
-              style={[styles.row, i > 0 && { borderTopWidth: 1, borderTopColor: colors.border }]}>
-              <View
-                style={[
-                  styles.turn,
-                  { backgroundColor: full && turn === round ? colors.brand : colors.brandTint },
-                ]}>
-                <Text
-                  variant="label"
-                  color={full && turn === round ? 'onBrand' : 'brandTintInk'}
-                  numeric
-                  chrome>
-                  {turn}
-                </Text>
-              </View>
-              <Text
-                variant={member.you ? 'bodyStrong' : 'body'}
-                color={member.name ? 'textPrimary' : 'textSecondary'}
-                style={styles.name}>
-                {member.name ?? 'Open place'}
-              </Text>
-              <Text variant="caption" color="textSecondary">
-                {state}
-              </Text>
-            </View>
-          );
-        })}
-      </Card>
+      <Members circle={circle} />
+      {full ? null : (
+        <>
+          <DemoNote
+            text={act.busy === 'fill' ? 'Joining...' : 'Demo: act out other people joining.'}
+            action={{ label: 'Fill it up', onPress: () => act.run('fill', () => ajo.othersJoin(circle.id)) }}
+          />
+          <Button
+            variant="secondary"
+            label={yours ? 'Close this circle' : 'Leave this circle'}
+            onPress={() => setLeaving(true)}
+          />
+        </>
+      )}
+      <Sheet open={leaving} onClose={stay} title={yours ? 'Close this circle?' : 'Leave this circle?'}>
+        <Text color="textSecondary">
+          {yours
+            ? 'Everyone who joined will be told. No money has moved.'
+            : 'Your place opens for someone else. No money has moved.'}
+        </Text>
+        <FormError message={act.problem} />
+        <Button
+          label={yours ? 'Yes, close it' : 'Yes, leave'}
+          loading={act.busy === 'leave'}
+          onPress={leave}
+        />
+        <Button variant="secondary" label="Stay" onPress={stay} />
+      </Sheet>
     </>
   );
 }
@@ -154,14 +164,4 @@ const styles = StyleSheet.create({
     padding: spacing.lg,
     borderRadius: radius.md,
   },
-  card: { paddingHorizontal: spacing.lg },
-  row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.md },
-  turn: {
-    width: 32,
-    height: 32,
-    borderRadius: radius.pill,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  name: { flex: 1 },
 });

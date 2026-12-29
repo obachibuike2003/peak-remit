@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useQueryClient } from '@tanstack/react-query';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useForm, useWatch } from 'react-hook-form';
 import { z } from 'zod';
 
@@ -9,10 +9,11 @@ import { FormAmount, FormChips, FormInput } from '@/components/form-fields';
 import { Lines } from '@/components/lines';
 import { Offline } from '@/components/offline';
 import { StepScreen } from '@/components/step-screen';
-import { Button, Card } from '@/components/ui';
+import { Button, Card, Text } from '@/components/ui';
 import { useOnline } from '@/hooks/use-online';
+import { ajo } from '@/services/ajo';
 import { errorMessage } from '@/services/errors';
-import { savings } from '@/services/savings';
+import { useAjoChecked } from '@/services/queries';
 import { spacing } from '@/theme';
 import { formatNaira, parseNaira } from '@/utils/money';
 import { amountText, nameText } from '@/utils/schema';
@@ -22,24 +23,38 @@ const schema = z.object({
   amount: amountText(500_00),
   every: z.enum(['week', 'month']),
   people: z.string(),
+  who: z.enum(['private', 'public']),
 });
+
+const WHO = {
+  private: 'Only people you give the invite code can join.',
+  public:
+    'It shows in the public list and anyone who passes the ID check can join. You start it, so you take the money last.',
+};
 
 /** Makes a circle to invite people to. No money moves here, so there is no PIN. */
 export default function NewCircleScreen() {
   const online = useOnline();
   const queryClient = useQueryClient();
+  const params = useLocalSearchParams<{ open?: string }>();
+  const checked = useAjoChecked().data;
   const { control, handleSubmit, setError, formState } = useForm<z.infer<typeof schema>>({
     resolver: zodResolver(schema),
-    defaultValues: { name: '', amount: '', every: 'month', people: '5' },
+    defaultValues: { name: '', amount: '', every: 'month', people: '5', who: params.open ? 'public' : 'private' },
   });
-  const [amount, people] = useWatch({ control, name: ['amount', 'people'] });
+  const [amount, people, who] = useWatch({ control, name: ['amount', 'people', 'who'] });
+  const needsCheck = who === 'public' && !checked;
 
   const submit = handleSubmit(async (values) => {
+    // The form waits here with its answers while the ID check is open on top.
+    if (needsCheck) return router.push('/ajo/verify');
     try {
-      const circle = await savings.createCircle({
-        ...values,
+      const circle = await ajo.create({
+        name: values.name,
+        every: values.every,
         amount: parseNaira(values.amount) ?? 0,
         people: Number(values.people),
+        open: values.who === 'public',
       });
       await queryClient.invalidateQueries({ queryKey: ['circles'] });
       router.replace(`/ajo/${circle.id}`);
@@ -51,12 +66,12 @@ export default function NewCircleScreen() {
   return (
     <StepScreen
       title="Start a circle"
-      body="Only invite people you know and trust."
+      body="No money moves until every place is taken."
       footer={
         <>
           <FormError message={formState.errors.root?.message} />
           <Button
-            label="Create circle"
+            label={needsCheck ? 'Check my ID, then create' : 'Create circle'}
             onPress={submit}
             loading={formState.isSubmitting}
             disabled={!online}
@@ -64,6 +79,18 @@ export default function NewCircleScreen() {
         </>
       }>
       <Offline />
+      <FormChips
+        control={control}
+        name="who"
+        label="Who can join?"
+        options={[
+          { value: 'private', label: 'My own people' },
+          { value: 'public', label: 'Anyone' },
+        ]}
+      />
+      <Text variant="caption" color="textSecondary">
+        {WHO[who]}
+      </Text>
       <FormInput
         control={control}
         name="name"
