@@ -33,6 +33,7 @@ export function Skeleton({
   const animated = useAnimatedStyle(() => ({ opacity: opacity.get() }));
   return (
     <Animated.View
+      aria-hidden
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
       style={[{ width, height, borderRadius: round, backgroundColor: colors.track }, animated]}
@@ -117,7 +118,7 @@ export function DemoBadge() {
       accessible
       accessibilityLabel="Demo app. No real money or details."
       style={[styles.pill, styles.demo, { backgroundColor: colors.brandTint }]}>
-      <Text variant="caption" color="brandInk">
+      <Text variant="caption" color="brandTintInk">
         Demo
       </Text>
     </View>

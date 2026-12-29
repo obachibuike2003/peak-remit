@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { Art } from '@/components/art';
 import { PressableScale, StatusPill, Text } from '@/components/ui';
@@ -20,6 +20,9 @@ export function TransactionRow({
   showDay?: boolean;
 }) {
   const { colors } = useTheme();
+  // On small phones or with large text, the amount goes under the name so nothing is cut off.
+  const { width, fontScale } = useWindowDimensions();
+  const tight = width / fontScale < 340;
   const when = showDay ? `${dayLabel(item.at)}, ${timeLabel(item.at)}` : timeLabel(item.at);
   return (
     <PressableScale
@@ -34,26 +37,28 @@ export function TransactionRow({
         ],
       ]}>
       <Art name={item.service ?? (item.amount > 0 ? 'money-in' : 'money-out')} />
-      <View style={styles.main}>
-        <Text variant="label" numberOfLines={1}>
-          {item.title}
-        </Text>
-        <Text variant="caption" color="textSecondary" numberOfLines={1}>
-          {item.detail}
-        </Text>
-        {item.status === 'successful' ? null : <StatusPill status={item.status} />}
-      </View>
-      <View style={styles.end}>
-        <Text
-          variant="label"
-          numeric
-          color={item.status === 'failed' ? 'textSecondary' : 'textPrimary'}
-          style={item.status === 'failed' && styles.struck}>
-          {formatNaira(item.amount, { signed: true })}
-        </Text>
-        <Text variant="caption" color="textSecondary">
-          {when}
-        </Text>
+      <View style={[styles.body, tight && styles.stack]}>
+        <View style={!tight && styles.main}>
+          <Text variant="label">
+            {item.title}
+          </Text>
+          <Text variant="caption" color="textSecondary">
+            {item.detail}
+          </Text>
+          {item.status === 'successful' ? null : <StatusPill status={item.status} />}
+        </View>
+        <View style={tight ? styles.under : styles.end}>
+          <Text
+            variant="label"
+            numeric
+            color={item.status === 'failed' ? 'textSecondary' : 'textPrimary'}
+            style={item.status === 'failed' && styles.struck}>
+            {formatNaira(item.amount, { signed: true })}
+          </Text>
+          <Text variant="caption" color="textSecondary">
+            {when}
+          </Text>
+        </View>
       </View>
     </PressableScale>
   );
@@ -67,6 +72,9 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.md,
   },
   card: { padding: spacing.lg, borderRadius: radius.panel, borderWidth: 1 },
+  body: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  stack: { flexDirection: 'column', alignItems: 'stretch', gap: 2 },
+  under: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', columnGap: spacing.sm },
   main: { flex: 1, gap: 2 },
   end: { alignItems: 'flex-end', gap: 2 },
   struck: { textDecorationLine: 'line-through' },

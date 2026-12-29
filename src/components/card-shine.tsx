@@ -54,11 +54,11 @@ export function CardShine({ round = radius.card }: { round?: number }) {
         <Defs>
           <LinearGradient id={`${id}-base`} x1="0" y1="0" x2="1" y2="0.8">
             <Stop offset="0" stopColor={colors.brandShade} />
-            <Stop offset="0.45" stopColor={colors.brand} />
-            <Stop offset="0.8" stopColor={colors.brand} />
-            <Stop offset="1" stopColor={colors.brandGlow} />
+            <Stop offset="0.3" stopColor={colors.brand} />
+            {/* Deeper on the right, where the rings and gold light make it paler. */}
+            <Stop offset="1" stopColor={colors.brandDeep} />
           </LinearGradient>
-          <RadialGradient id={`${id}-gold`} cx="1" cy="0" r="0.4">
+          <RadialGradient id={`${id}-gold`} cx="1" cy="0" r="0.36">
             <Stop offset="0" stopColor={colors.gold} stopOpacity={0.62} />
             <Stop offset="1" stopColor={colors.gold} stopOpacity={0} />
           </RadialGradient>
@@ -72,7 +72,7 @@ export function CardShine({ round = radius.card }: { round?: number }) {
             cy="0"
             r={r}
             fill={colors.onBrand}
-            fillOpacity={0.05}
+            fillOpacity={0.025}
             stroke={colors.onBrand}
             strokeOpacity={0.2}
           />

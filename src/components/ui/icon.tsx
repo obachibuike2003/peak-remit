@@ -26,11 +26,14 @@ export function Icon({
   return <Ionicons name={name} size={size} color={colors[color]} />;
 }
 
+/** Keeps the drawing above a bubble or gloss, which browsers would paint over it. */
+const FRONT = { position: 'relative', zIndex: 1 } as const;
+
 function BotGlyph({ size, color, filled }: { size: number; color: string; filled: boolean }) {
   const line = { stroke: color, strokeWidth: 2, strokeLinecap: 'round', fill: 'none' } as const;
   // Eyes and mouth are holes when the head is filled, so any background works.
   return (
-    <Svg width={size} height={size} viewBox="0 0 24 24">
+    <Svg width={size} height={size} viewBox="0 0 24 24" style={FRONT}>
       <Path d="M12 7 V4 M2.5 12.5 V15.5 M21.5 12.5 V15.5" {...line} />
       <Circle cx={12} cy={3} r={1.6} fill={color} />
       {filled ? (

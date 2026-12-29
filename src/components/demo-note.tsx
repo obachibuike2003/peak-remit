@@ -24,7 +24,7 @@ export function DemoNote({
           accessibilityLabel={action.label}
           onPress={action.onPress}
           style={styles.action}>
-          <Text variant="label" color="brandInk" style={styles.link}>
+          <Text variant="label" color="brandTintInk" style={styles.link}>
             {action.label}
           </Text>
         </PressableScale>

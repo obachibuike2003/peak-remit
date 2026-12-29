@@ -377,6 +377,12 @@ export interface Profile {
   frozen: boolean;
 }
 
+/** The same kind of order, seen by the vendor. */
+export interface Sale extends Pick<Escrow, 'id' | 'item' | 'amount' | 'deliverBy' | 'status' | 'times' | 'reason'> {
+  buyer: string;
+  address: string;
+}
+
 export interface Device {
   id: string;
   name: string;
@@ -386,7 +392,7 @@ export interface Device {
 
 export interface Notice {
   id: string;
-  kind: 'money' | 'card' | 'help' | 'reward' | 'safety' | 'escrow';
+  kind: 'money' | 'card' | 'help' | 'reward' | 'safety' | 'escrow' | 'sale';
   title: string;
   body: string;
   at: number;

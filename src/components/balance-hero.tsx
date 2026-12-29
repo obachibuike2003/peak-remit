@@ -67,7 +67,7 @@ export function BalanceHero({
             <View style={[styles.circle, elevation.low, { backgroundColor: colors.control }]}>
               <Icon name={action.icon} size={26} color="controlInk" />
             </View>
-            <Text variant="label" color="onBrand" chrome numberOfLines={1}>
+            <Text variant="label" color="onBrand" maxFontSizeMultiplier={1.2} numberOfLines={1}>
               {action.label}
             </Text>
           </PressableScale>

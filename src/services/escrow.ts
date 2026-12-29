@@ -9,7 +9,7 @@ import { inAccountOf, notify, records, reply } from './records';
 import { type Escrow, type EscrowStatus } from './types';
 
 /** We still have the money. */
-export const isHeld = ({ status }: Escrow) =>
+export const isHeld = ({ status }: Pick<Escrow, 'status'>) =>
   status === 'paid' || status === 'sent' || status === 'problem';
 
 /** Moves an order on, only from the steps where that makes sense. So money never moves twice. */

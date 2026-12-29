@@ -39,7 +39,7 @@ export default function SuccessScreen() {
         ) : (
           <Skeleton width={150} height={28} />
         )}
-        <Text variant="caption" color="textSecondary">
+        <Text variant="caption" color="textSecondary" center>
           This is a demo account. Do not send real money to it.
         </Text>
       </Card>

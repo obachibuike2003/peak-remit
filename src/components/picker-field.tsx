@@ -71,7 +71,7 @@ export function PickerField({
         {chosen && picture ? picture(chosen.value, 32) : null}
         <Text
           color={chosen ? 'textPrimary' : 'textSecondary'}
-          numberOfLines={1}
+          numberOfLines={2}
           style={styles.grow}>
           {chosen?.label ?? placeholder}
         </Text>
@@ -99,7 +99,8 @@ export function PickerField({
                 <PressableScale
                   key={name}
                   accessibilityLabel={name}
-                  accessibilityState={{ selected: name === value }}
+                  accessibilityRole="radio"
+                  aria-checked={name === value}
                   onPress={() => choose(name)}
                   style={styles.tile}>
                   {picture?.(name, 48)}
@@ -121,7 +122,8 @@ export function PickerField({
               accessibilityLabel={
                 option.detail ? `${option.label}, ${option.detail}` : option.label
               }
-              accessibilityState={{ selected: option.value === value }}
+              accessibilityRole="radio"
+              aria-checked={option.value === value}
               onPress={() => choose(option.value)}
               style={[styles.option, { borderBottomColor: colors.border }]}>
               {picture ? picture(option.value, 40) : <Icon name={icon} size={20} color="brandInk" />}

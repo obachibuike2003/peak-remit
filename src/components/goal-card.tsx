@@ -49,7 +49,7 @@ export function GoalCard({ goal, onPress }: { goal: Goal; onPress: () => void })
       <Card>
         <View style={styles.header}>
           <Art name={goal.kind} />
-          <Text variant="bodyStrong" numberOfLines={1} style={styles.name}>
+          <Text variant="bodyStrong" numberOfLines={2} style={styles.name}>
             {goal.name}
           </Text>
           <View

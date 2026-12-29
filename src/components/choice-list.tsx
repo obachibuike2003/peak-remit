@@ -36,7 +36,7 @@ export function ChoiceList({
               key={id}
               accessibilityRole="radio"
               accessibilityLabel={`${title}, ${detail}, ${side}`}
-              accessibilityState={{ checked: on }}
+              aria-checked={on}
               onPress={() => onChange(id)}
               style={[styles.row, i > 0 && { borderTopWidth: 1, borderTopColor: colors.border }]}>
               <Icon

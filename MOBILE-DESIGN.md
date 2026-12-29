@@ -41,6 +41,7 @@ savings       (from All services) -> goal/[id], goal/new
   profile     Profile   -> account/tier, account/security -> account/change-code, notifications/settings,
                            support -> support/chat, support/report, support/dispute/[id]; invite
   Home bell             -> notifications
+  Profile, Payments (Business) -> P2P autopay (Bot tab) and Orders to deliver (vendor side of Pay on delivery)
   Home switch           -> Personal or Business account, each with its own balance and history
   Freezing the account and the daily limit of each account level are enforced in `services/bank.ts`,
   so every payment follows them. PinSheet asks for the PIN for changes that are not payments.
@@ -70,4 +71,3 @@ support, report, dispute/[id], referrals
 5. Cards, support, referrals and profile
 6. Dark mode check, accessibility, testing and polish
 
-`src/app/components.tsx` is a review page. Remove it before release.

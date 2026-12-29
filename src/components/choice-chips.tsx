@@ -16,14 +16,15 @@ export function ChoiceChips<T extends string>({
 }) {
   const { colors } = useTheme();
   return (
-    <View style={styles.row}>
+    <View accessibilityRole="radiogroup" style={styles.row}>
       {options.map((option) => {
         const on = option.value === value;
         return (
           <PressableScale
             key={option.value}
             accessibilityLabel={option.label}
-            accessibilityState={{ selected: on }}
+            accessibilityRole="radio"
+            aria-checked={on}
             onPress={() => onChange(option.value)}
             style={[
               styles.chip,
@@ -47,6 +48,8 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   chip: {
     minHeight: hitTarget,
+    minWidth: hitTarget,
+    alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: spacing.lg,
     borderRadius: radius.pill,

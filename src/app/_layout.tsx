@@ -80,6 +80,8 @@ export default function RootLayout() {
                 <Stack.Screen name="bot/connect" options={{ title: 'Connect Bybit' }} />
                 <Stack.Screen name="bot/pin" options={{ title: 'Enter your PIN' }} />
                 <Stack.Screen name="bot/fix" options={{ title: 'Fix and pay' }} />
+                <Stack.Screen name="sales/index" options={{ title: 'Orders to deliver' }} />
+                <Stack.Screen name="sales/[id]" options={{ title: "Buyer's order" }} />
                 <Stack.Screen name="bot/pay" options={{ title: 'Enter your PIN' }} />
               </Stack.Protected>
               <Stack.Screen name="goal/new" options={{ title: 'New goal' }} />
@@ -126,7 +128,6 @@ export default function RootLayout() {
               <Stack.Screen name="notifications/settings" options={{ title: 'Notification settings' }} />
               <Stack.Screen name="services" options={{ title: 'All services' }} />
               <Stack.Screen name="customize" options={{ title: 'Customise Home' }} />
-              <Stack.Screen name="components" options={{ title: 'Components' }} />
             </Stack.Protected>
             <Stack.Protected guard={!signedIn}>
               <Stack.Screen name="(auth)" options={{ animation: 'fade' }} />

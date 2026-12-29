@@ -47,7 +47,7 @@ export default function AjoScreen() {
             <Card style={styles.card}>
               <Art name="ajo" />
               <View style={styles.words}>
-                <Text variant="bodyStrong" numberOfLines={1}>
+                <Text variant="bodyStrong" numberOfLines={2}>
                   {circle.name}
                 </Text>
                 <Text variant="caption" color="textSecondary">

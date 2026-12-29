@@ -12,10 +12,10 @@ export function PersonRow({ person, onPress }: { person: Party; onPress?: () => 
         <Icon name="person-outline" size={20} color="brandInk" />
       </Bubble>
       <View style={styles.words}>
-        <Text variant="label" numberOfLines={1}>
+        <Text variant="label" numberOfLines={2}>
           {person.name}
         </Text>
-        <Text variant="caption" color="textSecondary" numeric numberOfLines={1}>
+        <Text variant="caption" color="textSecondary" numeric numberOfLines={2}>
           {person.bank}, {person.account}
         </Text>
       </View>

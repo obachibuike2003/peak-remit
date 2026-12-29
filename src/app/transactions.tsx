@@ -98,7 +98,8 @@ export default function TransactionsScreen() {
                 <PressableScale
                   key={label}
                   accessibilityLabel={`Show ${label}`}
-                  accessibilityState={{ selected: on }}
+                  accessibilityRole="radio"
+                  aria-checked={on}
                   onPress={() => setFilter(label)}
                   style={[
                     styles.filter,

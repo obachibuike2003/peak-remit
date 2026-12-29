@@ -6,6 +6,7 @@ import { Art } from '@/components/art';
 import { BarChart } from '@/components/bar-chart';
 import { DetailHeader } from '@/components/detail-header';
 import { GoalProgress } from '@/components/goal-card';
+import { Offline } from '@/components/offline';
 import { TransactionRow } from '@/components/transaction-row';
 import {
   Button,
@@ -42,6 +43,7 @@ export default function GoalScreen() {
           { paddingTop: insets.top + spacing.md, paddingBottom: insets.bottom + FOOTER },
         ]}>
         <DetailHeader title="Goal details" />
+        <Offline />
         {goal.data ? (
           <GoalBody goal={goal.data} />
         ) : goal.isError ? (

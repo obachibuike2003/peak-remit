@@ -34,7 +34,8 @@ export default function CustomizeScreen() {
               key={service.id}
               accessibilityRole="checkbox"
               accessibilityLabel={`${service.label}. ${service.about}`}
-              accessibilityState={{ checked: picked, disabled: blocked }}
+              aria-checked={picked}
+              aria-disabled={blocked}
               disabled={blocked}
               onPress={() => toggleHomeService(service.id)}
               style={[

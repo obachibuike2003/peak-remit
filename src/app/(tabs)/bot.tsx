@@ -207,7 +207,7 @@ function Parts({ part, onPart }: { part: Part; onPart: (part: Part) => void }) {
             key={name}
             accessibilityRole="tab"
             accessibilityLabel={name}
-            accessibilityState={{ selected: on }}
+            aria-selected={on}
             onPress={() => onPart(name)}
             style={styles.part}>
             {on ? <Gloss round={radius.panel} /> : null}

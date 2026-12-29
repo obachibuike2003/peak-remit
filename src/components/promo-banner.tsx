@@ -174,13 +174,13 @@ export function PromoBanner({ kind }: { kind: AccountKind }) {
           ))}
         </ScrollView>
       </View>
-      <View style={styles.dots}>
+      <View accessibilityRole="tablist" style={styles.dots}>
         {promos.map((promo, i) => (
           <PressableScale
             key={promo.tag}
             accessibilityLabel={`Offer ${i + 1} of ${promos.length}`}
-            accessibilityState={{ selected: i === index }}
-            hitSlop={{ top: spacing.xs, bottom: spacing.md }}
+            accessibilityRole="tab"
+            aria-selected={i === index}
             onPress={() => {
               setAuto(false);
               scroller.current?.scrollTo({ x: i * width, animated: !reduced });
@@ -189,7 +189,7 @@ export function PromoBanner({ kind }: { kind: AccountKind }) {
             <View
               style={[
                 styles.dot,
-                { backgroundColor: i === index ? colors.brand : colors.track },
+                { backgroundColor: i === index ? colors.brand : colors.borderStrong },
                 i === index && styles.dotOn,
               ]}
             />
@@ -284,6 +284,7 @@ const styles = StyleSheet.create({
   /** Runs on above the icon tile, which sits lower down. */
   brand: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     gap: spacing.sm,
     marginBottom: spacing.xs,
@@ -308,8 +309,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   front: { zIndex: 1 },
-  dots: { flexDirection: 'row', justifyContent: 'center', marginBottom: -spacing.md },
-  dotTarget: { width: 28, height: 32, alignItems: 'center', justifyContent: 'center' },
-  dot: { width: 8, height: 8, borderRadius: radius.pill },
-  dotOn: { width: 22 },
+  dots: { flexDirection: 'row', justifyContent: 'center', marginTop: -spacing.md, marginBottom: -spacing.xl },
+  dotTarget: { width: hitTarget, height: hitTarget, alignItems: 'center', justifyContent: 'center' },
+  dot: { width: 22, height: 5, borderRadius: radius.pill },
+  dotOn: { width: 36 },
 });

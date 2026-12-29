@@ -83,7 +83,7 @@ export function RoundLogo({
         styles.logo,
         { width: size, height: size, backgroundColor: colors.control, borderColor: colors.border },
       ]}>
-      {source ? <Image source={source} accessible={false} style={styles.fill} /> : children}
+      {source ? <Image source={source} alt="" accessible={false} style={styles.fill} /> : children}
     </View>
   );
 }

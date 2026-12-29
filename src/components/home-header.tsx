@@ -31,7 +31,7 @@ export function HomeHeader({
     <View style={styles.row}>
       <PressableScale accessibilityLabel="Your profile" onPress={onProfile}>
         <Bubble size={hitTarget}>
-          <Image source={require('@/assets/avatar/avatar.png')} accessible={false} style={styles.photo} />
+          <Image source={require('@/assets/avatar/avatar.png')} alt="" accessible={false} style={styles.photo} />
         </Bubble>
       </PressableScale>
 
@@ -45,11 +45,11 @@ export function HomeHeader({
               key={option.kind}
               accessibilityRole="tab"
               accessibilityLabel={option.label}
-              accessibilityState={{ selected: on }}
+              aria-selected={on}
               onPress={() => onKind(option.kind)}
               style={styles.option}>
               {on ? <Gloss /> : null}
-              <Text variant="label" color={on ? 'onBrand' : 'textPrimary'} chrome>
+              <Text variant="label" color={on ? 'onBrand' : 'textPrimary'} maxFontSizeMultiplier={1.15}>
                 {option.label}
               </Text>
             </PressableScale>

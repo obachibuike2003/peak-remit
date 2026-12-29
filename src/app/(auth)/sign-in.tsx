@@ -139,6 +139,6 @@ function Link({ label, onPress }: { label: string; onPress: () => void }) {
 
 const styles = StyleSheet.create({
   ring: { alignItems: 'center' },
-  links: { flexDirection: 'row', justifyContent: 'center', gap: spacing.lg },
+  links: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', columnGap: spacing.lg },
   link: { minHeight: hitTarget, justifyContent: 'center', paddingHorizontal: spacing.sm },
 });

@@ -16,7 +16,7 @@ import Animated, {
 import { Art, type ArtName } from '@/components/art';
 import { Gloss, PressableScale, Text } from '@/components/ui';
 import { useTheme } from '@/hooks/use-theme';
-import { elevation, radius, spacing } from '@/theme';
+import { elevation, hitTarget, radius, spacing } from '@/theme';
 
 interface Slide {
   title: string;
@@ -135,12 +135,13 @@ export function Slides() {
           </View>
         ))}
       </ScrollView>
-      <View style={styles.dots}>
+      <View accessibilityRole="tablist" style={styles.dots}>
         {SLIDES.map((slide, i) => (
           <PressableScale
             key={slide.title}
             accessibilityLabel={`Slide ${i + 1} of ${SLIDES.length}`}
-            accessibilityState={{ selected: i === index }}
+            accessibilityRole="tab"
+            aria-selected={i === index}
             onPress={() => {
               setAuto(false);
               scroller.current?.scrollTo({ x: i * width, animated: true });
@@ -149,7 +150,7 @@ export function Slides() {
             <View
               style={[
                 styles.dot,
-                { backgroundColor: i === index ? colors.brand : colors.border },
+                { backgroundColor: i === index ? colors.brand : colors.borderStrong },
                 i === index && styles.dotOn,
               ]}
             />
@@ -191,6 +192,7 @@ function Picture({
   return (
     <View
       style={size}
+      aria-hidden
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants">
       <Animated.View
@@ -200,6 +202,7 @@ function Picture({
       <View style={[StyleSheet.absoluteFill, styles.frame, { backgroundColor: colors.brandTint }]}>
         <Animated.View style={[StyleSheet.absoluteFill, zoomed]}>
           <Image
+            alt=""
             source={slide.photo}
             contentFit="cover"
             contentPosition="center"
@@ -212,6 +215,7 @@ function Picture({
       {slide.inset ? (
         <Float active={active} order={0} style={styles.insetSpot}>
           <Image
+            alt=""
             source={slide.inset}
             contentFit="cover"
             style={[styles.inset, { borderColor: colors.surface }]}
@@ -289,9 +293,9 @@ const styles = StyleSheet.create({
   words: { alignItems: 'center', gap: spacing.xs, paddingHorizontal: spacing.screen },
   body: { maxWidth: 300 },
   dots: { flexDirection: 'row', justifyContent: 'center' },
-  dotTarget: { width: 32, height: 48, alignItems: 'center', justifyContent: 'center' },
-  dot: { width: 8, height: 8, borderRadius: radius.pill },
-  dotOn: { width: 24 },
+  dotTarget: { width: hitTarget, height: hitTarget, alignItems: 'center', justifyContent: 'center' },
+  dot: { width: 22, height: 5, borderRadius: radius.pill },
+  dotOn: { width: 36 },
   back: { borderRadius: radius.card },
   frame: { borderRadius: radius.card, overflow: 'hidden' },
   float: { position: 'absolute' },

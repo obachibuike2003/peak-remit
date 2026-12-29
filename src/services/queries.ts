@@ -7,6 +7,7 @@ import { type Network, products, type TvProvider } from './products';
 import { cards } from './cards';
 import { profile } from './profile';
 import { rewards } from './rewards';
+import { sales } from './sales';
 import { savings } from './savings';
 import { support } from './support';
 import { trader } from './trader';
@@ -48,8 +49,13 @@ export const useAutoPayment = (id: string) =>
   useQuery({ queryKey: ['autos', id], queryFn: () => autopay.get(id) });
 
 /** Checks for changes every 5 seconds while `live`. */
-export const useTrader = (live = false) =>
-  useQuery({ queryKey: ['trader'], queryFn: trader.get, refetchInterval: live ? 5000 : false });
+export const useTrader = (live = false, enabled = true) =>
+  useQuery({
+    queryKey: ['trader'],
+    queryFn: trader.get,
+    refetchInterval: live ? 5000 : false,
+    enabled,
+  });
 
 /** Checks for new orders every 5 seconds while `live`. */
 export const useBotOrders = (live = false) =>
@@ -111,6 +117,12 @@ export const useEscrows = () => useQuery({ queryKey: ['escrows'], queryFn: escro
 
 export const useEscrow = (id: string) =>
   useQuery({ queryKey: ['escrows', id], queryFn: () => escrow.get(id) });
+
+export const useSales = (enabled = true) =>
+  useQuery({ queryKey: ['sales'], queryFn: sales.getAll, enabled });
+
+export const useSale = (id: string) =>
+  useQuery({ queryKey: ['sales', id], queryFn: () => sales.get(id) });
 
 export const useMessages = () => useQuery({ queryKey: ['messages'], queryFn: support.getMessages });
 

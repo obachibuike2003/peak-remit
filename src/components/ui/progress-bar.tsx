@@ -11,7 +11,9 @@ export function ProgressBar({ percent, label }: { percent: number; label: string
       accessible
       accessibilityRole="progressbar"
       accessibilityLabel={label}
-      accessibilityValue={{ min: 0, max: 100, now: value }}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={Math.round(value)}
       style={[styles.bar, { backgroundColor: colors.track }]}>
       <View style={[styles.bar, { width: `${value}%`, backgroundColor: colors.brandInk }]} />
     </View>

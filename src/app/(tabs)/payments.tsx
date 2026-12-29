@@ -10,6 +10,7 @@ import { Card, Icon, LoadError, PressableScale, Skeleton, Text } from '@/compone
 import { useTheme } from '@/hooks/use-theme';
 import { useWithdraw } from '@/hooks/use-withdraw';
 import { useRecipients } from '@/services/queries';
+import { useSession } from '@/store/session';
 import { useTransfer } from '@/store/transfer';
 import { radius, spacing } from '@/theme';
 
@@ -25,6 +26,8 @@ export default function PaymentsScreen() {
   const start = useTransfer((s) => s.start);
   const recipients = useRecipients();
 
+  const business = useSession((s) => s.accountKind === 'business');
+
   const actions: { icon: ArtName; title: string; body: string; onPress: () => void }[] = [
     {
       icon: 'money-out',
@@ -38,6 +41,16 @@ export default function PaymentsScreen() {
       body: 'The vendor is paid when your goods come',
       onPress: () => router.push('/escrow'),
     },
+    ...(business
+      ? [
+          {
+            icon: 'escrow' as const,
+            title: 'Orders to deliver',
+            body: 'Send goods to buyers and get paid',
+            onPress: () => router.push('/sales'),
+          },
+        ]
+      : []),
     {
       icon: 'money-in',
       title: 'Withdraw',

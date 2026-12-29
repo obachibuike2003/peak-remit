@@ -19,7 +19,7 @@ export function NameCheck({
   if (check.isFetching) {
     return (
       <View style={styles.checking} accessibilityLiveRegion="polite">
-        <ActivityIndicator color={colors.brandInk} />
+        <ActivityIndicator aria-hidden color={colors.brandInk} />
         <Text color="textSecondary">Checking the name...</Text>
       </View>
     );

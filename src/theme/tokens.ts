@@ -24,6 +24,8 @@ export const lightColors = {
   brandTint: '#FFE9ED',
   /** Brand red when used for text and icons on a normal surface. */
   brandInk: '#E8102E',
+  /** Brand red for words on `brandTint`, a little deeper so they stay easy to read. */
+  brandTintInk: '#C40C25',
   onBrand: '#FFFFFF',
   onBrandMuted: '#FFFFFF',
   /** Large text only, such as the kobo part of the balance. */
@@ -81,6 +83,7 @@ export const darkColors: ColorTokens = {
   brandPressed: '#C40C25',
   brandTint: '#3A1219',
   brandInk: '#FF6B7D',
+  brandTintInk: '#FF7D8D',
   onBrand: '#FFFFFF',
   onBrandMuted: '#FFFFFF',
   /** Large text only, such as the kobo part of the balance. */

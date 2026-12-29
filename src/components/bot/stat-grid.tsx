@@ -17,7 +17,7 @@ export function StatGrid({ stats }: { stats: Stat[] }) {
         <View key={label} style={styles.cell}>
           <Card style={styles.card}>
             <View accessible accessibilityLabel={`${label}: ${value}`}>
-              <Text variant="caption" color="textSecondary" numberOfLines={1}>
+              <Text variant="caption" color="textSecondary" numberOfLines={2}>
                 {label}
               </Text>
               <Text variant="heading" color={color} numeric numberOfLines={1} adjustsFontSizeToFit>

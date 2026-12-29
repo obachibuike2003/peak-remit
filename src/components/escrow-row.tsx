@@ -1,10 +1,10 @@
-import { router } from 'expo-router';
+import { type Href, router } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
 import { Art } from '@/components/art';
 import { Icon, type IconName, PressableScale, Text } from '@/components/ui';
 import { useTheme } from '@/hooks/use-theme';
-import { type Escrow, type EscrowStatus } from '@/services/types';
+import { type Escrow, type EscrowStatus, type Sale } from '@/services/types';
 import { type ColorName, radius, spacing } from '@/theme';
 import { formatNaira } from '@/utils/money';
 
@@ -16,9 +16,19 @@ const LOOK: Record<EscrowStatus, { icon: IconName; label: string; color: ColorNa
   refunded: { icon: 'arrow-undo-circle', label: 'Money returned', color: 'info', tint: 'infoTint' },
 };
 
-export function EscrowPill({ status }: { status: EscrowStatus }) {
+/** What the vendor sees, where it differs. */
+const SELLER: Partial<typeof LOOK> = {
+  paid: { icon: 'cube', label: 'Send the goods', color: 'warning', tint: 'warningTint' },
+  released: { ...LOOK.released, label: 'You were paid' },
+  refunded: { ...LOOK.refunded, label: 'Buyer refunded' },
+};
+
+const lookOf = (status: EscrowStatus, seller: boolean) =>
+  (seller ? SELLER[status] : undefined) ?? LOOK[status];
+
+export function EscrowPill({ status, seller = false }: { status: EscrowStatus; seller?: boolean }) {
   const { colors } = useTheme();
-  const { icon, label, color, tint } = LOOK[status];
+  const { icon, label, color, tint } = lookOf(status, seller);
   return (
     <View style={[styles.pill, { backgroundColor: colors[tint] }]}>
       <Icon name={icon} size={14} color={color} />
@@ -29,23 +39,43 @@ export function EscrowPill({ status }: { status: EscrowStatus }) {
   );
 }
 
-/** One order in the list. Opens the order. */
+/** One order in the buyer's list. Opens the order. */
 export function EscrowRow({ order }: { order: Escrow }) {
+  return <OrderRow order={order} person={order.vendor.name} href={`/escrow/${order.id}`} />;
+}
+
+/** One order in the vendor's list. Opens the order. */
+export function SaleRow({ sale }: { sale: Sale }) {
+  return <OrderRow order={sale} person={sale.buyer} href={`/sales/${sale.id}`} seller />;
+}
+
+function OrderRow({
+  order,
+  person,
+  href,
+  seller = false,
+}: {
+  order: Pick<Escrow, 'item' | 'amount' | 'status'>;
+  /** The other side: the vendor for a buyer, the buyer for a vendor. */
+  person: string;
+  href: Href;
+  seller?: boolean;
+}) {
   const amount = formatNaira(order.amount, { trimZeros: true });
   return (
     <PressableScale
-      accessibilityLabel={`${order.item} from ${order.vendor.name}, ${amount}, ${LOOK[order.status].label}`}
-      onPress={() => router.push(`/escrow/${order.id}`)}
+      accessibilityLabel={`${order.item}, ${person}, ${amount}, ${lookOf(order.status, seller).label}`}
+      onPress={() => router.push(href)}
       style={styles.row}>
       <Art name="escrow" />
       <View style={styles.words}>
-        <Text variant="label" numberOfLines={1}>
+        <Text variant="label" numberOfLines={2}>
           {order.item}
         </Text>
-        <Text variant="caption" color="textSecondary" numberOfLines={1}>
-          {order.vendor.name}
+        <Text variant="caption" color="textSecondary" numberOfLines={2}>
+          {person}
         </Text>
-        <EscrowPill status={order.status} />
+        <EscrowPill status={order.status} seller={seller} />
       </View>
       <Text variant="label" numeric>
         {amount}

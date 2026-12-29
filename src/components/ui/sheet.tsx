@@ -32,8 +32,11 @@ export function Sheet({
       onRequestClose={onClose}>
       <KeyboardAvoidingView behavior="padding" style={styles.root}>
         <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Close"
+          // The X does the same job, so screen readers and keyboards skip this one.
+          aria-hidden
+          accessible={false}
+          tabIndex={-1}
+          importantForAccessibility="no-hide-descendants"
           onPress={onClose}
           style={[StyleSheet.absoluteFill, { backgroundColor: colors.overlay }]}
         />

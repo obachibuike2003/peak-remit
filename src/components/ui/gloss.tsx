@@ -17,10 +17,10 @@ export function Gloss({ round = radius.pill }: { round?: number }) {
         <Defs>
           <LinearGradient id={`${id}-red`} x1="0" y1="0" x2="1" y2="1">
             <Stop offset="0" stopColor={colors.brandGlow} />
-            <Stop offset="0.42" stopColor={colors.brand} />
+            <Stop offset="0.2" stopColor={colors.brand} />
             <Stop offset="1" stopColor={colors.brandDeep} />
           </LinearGradient>
-          <RadialGradient id={`${id}-light`} cx="0.1" cy="0" r="0.36">
+          <RadialGradient id={`${id}-light`} cx="0.1" cy="0" r="0.26">
             <Stop offset="0" stopColor={colors.onBrand} stopOpacity={0.4} />
             <Stop offset="1" stopColor={colors.onBrand} stopOpacity={0} />
           </RadialGradient>

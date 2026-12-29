@@ -14,7 +14,7 @@ export function LockCard({ lock }: { lock: Lock }) {
       <View style={styles.top}>
         <Art name="locked-savings" />
         <View style={styles.words}>
-          <Text variant="bodyStrong" numberOfLines={1}>
+          <Text variant="bodyStrong" numberOfLines={2}>
             {lock.name}
           </Text>
           <Text variant="caption" color="textSecondary">

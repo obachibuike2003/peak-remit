@@ -20,7 +20,12 @@ export const profile = {
   },
 
   /** Newest first. */
-  getNotices: (): Promise<Notice[]> => reply([...records.notices], 300),
+  /** News about buyers' orders shows only while the business account is open. */
+  getNotices: (): Promise<Notice[]> =>
+    reply(
+      records.notices.filter((n) => n.kind !== 'sale' || records.account.kind === 'business'),
+      300,
+    ),
   async readNotices() {
     await reply(null, 200);
     records.notices = records.notices.map((n) => ({ ...n, read: true }));

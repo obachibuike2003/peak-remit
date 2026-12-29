@@ -40,7 +40,7 @@ export default function EscrowScreen() {
           <TotalCard
             label="Money we are holding"
             amount={data.filter(isHeld).reduce((sum, order) => sum + order.amount, 0)}
-            note="Vendors are paid when your goods come"
+            note="Vendors are paid when you say yes. No fee."
           />
           <Button icon="add" label="Pay a vendor" onPress={() => router.push('/escrow/new')} />
           {data.length > 0 ? (

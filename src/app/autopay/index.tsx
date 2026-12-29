@@ -129,7 +129,7 @@ function AutoRow({ auto, style }: { auto: AutoPayment; style: object | false }) 
       style={[styles.row, style]}>
       <Art name={order.service ?? 'money-out'} />
       <View style={styles.words}>
-        <Text variant="label" numberOfLines={1}>
+        <Text variant="label" numberOfLines={2}>
           {order.title}
         </Text>
         <Text variant="caption" color="textSecondary">

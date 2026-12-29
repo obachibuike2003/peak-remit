@@ -51,7 +51,7 @@ export function FloatingTabBar({ state, emitter, navigateToTab }: TabBarProps) {
               key={route.key}
               accessibilityRole="tab"
               accessibilityLabel={tab.label}
-              accessibilityState={{ selected: focused }}
+              aria-selected={focused}
               onPress={onPress}
               style={styles.tab}>
               <View style={styles.icon}>
@@ -61,7 +61,7 @@ export function FloatingTabBar({ state, emitter, navigateToTab }: TabBarProps) {
                   color={focused ? 'brandInk' : 'textSecondary'}
                 />
               </View>
-              <Text variant="tab" color={focused ? 'brandInk' : 'textSecondary'} chrome numberOfLines={1}>
+              <Text variant="tab" color={focused ? 'brandInk' : 'textSecondary'} maxFontSizeMultiplier={1.15} numberOfLines={1}>
                 {tab.label}
               </Text>
             </PressableScale>

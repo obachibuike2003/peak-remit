@@ -33,7 +33,8 @@ export function Button({
   return (
     <PressableScale
       accessibilityLabel={label}
-      accessibilityState={{ disabled: off, busy: loading }}
+      aria-disabled={off}
+      aria-busy={loading}
       disabled={off}
       onPress={onPress}
       style={[
@@ -46,7 +47,7 @@ export function Button({
       ]}>
       {primary ? <Gloss /> : null}
       {loading ? (
-        <ActivityIndicator color={colors[ink]} />
+        <ActivityIndicator aria-hidden color={colors[ink]} />
       ) : (
         <View style={styles.content}>
           {icon ? <Icon name={icon} size={20} color={ink} /> : null}

@@ -106,7 +106,9 @@ export function DateField({
               <PressableScale
                 key={at}
                 accessibilityLabel={dateLabel(at)}
-                accessibilityState={{ selected: on, disabled: off }}
+                accessibilityRole="radio"
+                aria-checked={on}
+                aria-disabled={off}
                 disabled={off}
                 onPress={() => {
                   onChange(at);

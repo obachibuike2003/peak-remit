@@ -11,6 +11,7 @@ import {
   type Device,
   type Dispute,
   type Escrow,
+  type Sale,
   type Friend,
   type Goal,
   type Lock,
@@ -181,6 +182,41 @@ export const escrows: Escrow[] = [
     status: 'sent',
     times: { paid: on(2, 12, 5), sent: on(1, 10, 30) },
     transactionId: 'h20',
+  },
+];
+
+/** Orders that buyers placed with the business. */
+export const sales: Sale[] = [
+  {
+    id: 's1',
+    item: 'Leather handbag',
+    buyer: 'Amaka Obi',
+    address: '14 Bode Thomas, Surulere',
+    amount: naira(45_000),
+    deliverBy: dayStart(2),
+    status: 'paid',
+    times: { paid: ago(95) },
+  },
+  {
+    id: 's2',
+    item: 'Ankara gown',
+    buyer: 'Ibrahim Danjuma',
+    address: '7 Aminu Kano, Abuja',
+    amount: naira(32_000),
+    deliverBy: dayStart(1),
+    status: 'sent',
+    times: { paid: on(2, 9, 40), sent: on(1, 11, 15) },
+  },
+  {
+    id: 's3',
+    item: 'Men\'s sandals',
+    buyer: 'Yetunde Cole',
+    address: '22 Ring Road, Ibadan',
+    amount: naira(18_500),
+    deliverBy: dayStart(-1),
+    status: 'problem',
+    reason: 'Wrong or damaged goods',
+    times: { paid: on(5, 10, 5), sent: on(4, 13, 20), problem: on(1, 18, 45) },
   },
 ];
 

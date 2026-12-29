@@ -173,7 +173,7 @@ function Invites({ data }: { data: Rewards }) {
                   <Icon name="person-outline" size={20} color="brandInk" />
                 </Bubble>
                 <View style={styles.words}>
-                  <Text variant="label" numberOfLines={1}>
+                  <Text variant="label" numberOfLines={2}>
                     {friend.name}
                   </Text>
                   <View style={styles.status}>
@@ -197,7 +197,7 @@ function Invites({ data }: { data: Rewards }) {
 
 const styles = StyleSheet.create({
   hero: { padding: spacing.xxl, gap: spacing.xl, borderRadius: radius.card },
-  pitch: { alignSelf: 'center', maxWidth: 260 },
+  pitch: { maxWidth: 220 },
   rewards: { padding: spacing.lg, gap: spacing.lg },
   between: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' },
   words: { flex: 1, gap: 2 },

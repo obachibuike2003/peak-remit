@@ -123,7 +123,7 @@ function CircleBody({ circle }: { circle: AjoCircle }) {
                 ]}>
                 <Text
                   variant="label"
-                  color={full && turn === round ? 'onBrand' : 'brandInk'}
+                  color={full && turn === round ? 'onBrand' : 'brandTintInk'}
                   numeric
                   chrome>
                   {turn}

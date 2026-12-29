@@ -82,7 +82,9 @@ export default function TransactionScreen() {
             onPress={() =>
               router.push(
                 escrow
-                  ? '/escrow'
+                  ? data.amount > 0
+                    ? '/sales'
+                    : '/escrow'
                   : report
                     ? `/support/dispute/${report.id}`
                     : `/support/report?id=${data.id}`,

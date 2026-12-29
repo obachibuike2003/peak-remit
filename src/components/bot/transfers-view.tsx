@@ -48,7 +48,7 @@ export function TransfersView({ orders }: { orders: BotOrder[] }) {
               key={order.id}
               style={[styles.row, i > 0 && { borderTopWidth: 1, borderTopColor: colors.border }]}>
               <View style={styles.words}>
-                <Text variant="label" numberOfLines={1}>
+                <Text variant="label" numberOfLines={2}>
                   {order.person.name}
                 </Text>
                 <Text variant="caption" color="textSecondary" numeric>

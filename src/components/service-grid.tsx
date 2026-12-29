@@ -57,7 +57,7 @@ function Tile({
       <Lively index={index}>
         <Art name={art} size={TILE} />
       </Lively>
-      <Text variant="caption" center chrome numberOfLines={2} style={styles.name}>
+      <Text variant="caption" center maxFontSizeMultiplier={1.15} numberOfLines={2} style={styles.name}>
         {label}
       </Text>
     </PressableScale>

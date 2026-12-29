@@ -12,7 +12,7 @@ export function DetailHeader({ title }: { title: string }) {
       <View style={styles.side}>
         <IconButton icon="chevron-back" label="Back" onPress={back} />
       </View>
-      <Text variant="bodyStrong" accessibilityRole="header" numberOfLines={1} center style={styles.title}>
+      <Text variant="bodyStrong" accessibilityRole="header" numberOfLines={2} center style={styles.title}>
         {title}
       </Text>
       <View style={[styles.side, styles.end]}>
