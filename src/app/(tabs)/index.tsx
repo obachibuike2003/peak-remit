@@ -27,6 +27,7 @@ import { bank } from '@/services/bank';
 import { useAccount, useNotices, useTransactions } from '@/services/queries';
 import { type AccountKind } from '@/services/types';
 import { usePreferences } from '@/store/preferences';
+import { useSession } from '@/store/session';
 import { radius, spacing } from '@/theme';
 import { cashFlow } from '@/utils/cash-flow';
 import { monthStart } from '@/utils/date';
@@ -39,9 +40,8 @@ export default function HomeScreen() {
   const homeServices = usePreferences((s) => s.homeServices);
   const services = homeServices.flatMap((id) => findService(id) ?? []);
   const queryClient = useQueryClient();
-  const [picked, setPicked] = useState<AccountKind | null>(null);
+  const { accountKind: kind, setAccountKind } = useSession();
   const [moving, setMoving] = useState(false);
-  const kind = picked ?? account.data?.kind ?? 'personal';
   const notices = useNotices();
   const [funding, setFunding] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
@@ -54,7 +54,7 @@ export default function HomeScreen() {
 
   const openAccount = async (next: AccountKind) => {
     if (moving || next === kind) return;
-    setPicked(next);
+    setAccountKind(next);
     setMoving(true);
     await bank.openAccount(next);
     // Forgets the other account's numbers, so they never show under the wrong name.
@@ -98,7 +98,7 @@ export default function HomeScreen() {
           <Skeleton height={232} round={radius.card} />
         )}
 
-        <PromoBanner />
+        <PromoBanner kind={kind} />
 
         {kind === 'business' ? (
           flow ? <MonthTotals flow={flow} /> : history.isError ? null : <Skeleton height={82} round={radius.card} />

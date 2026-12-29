@@ -127,7 +127,7 @@ export default function SecurityScreen() {
 
       <Sheet open={freezing} onClose={() => setFreezing(false)} title="Freeze your account?">
         <Text color="textSecondary">
-          Transfers, bills and the bot will stop. Money can still come in. You will need your PIN to
+          Transfers, bills and all other payments will stop. Money can still come in. You will need your PIN to
           unfreeze it.
         </Text>
         <FormError message={act.problem} />

@@ -11,6 +11,7 @@ import { useWhileFocused } from '@/hooks/use-while-focused';
 import { CARD_PRICE } from '@/services/cards';
 import { REWARD } from '@/services/rewards-rules';
 import { TIERS } from '@/services/tiers';
+import { type AccountKind } from '@/services/types';
 import { elevation, hitTarget, radius, spacing } from '@/theme';
 import { formatNaira, type Kobo } from '@/utils/money';
 
@@ -23,10 +24,12 @@ interface Promo {
   button: string;
   icon: IconName;
   to: Href;
+  /** Shows on this account only. */
+  only?: AccountKind;
 }
 
 /** Every promise here comes from the same numbers the app itself uses. */
-const PROMOS: Promo[] = [
+const ALL: Promo[] = [
   {
     tag: 'HIGHER LIMITS',
     title: `Send up to ${naira(TIERS[3].dayLimit)} a day`,
@@ -52,12 +55,22 @@ const PROMOS: Promo[] = [
     to: '/card/new',
   },
   {
+    tag: 'AJO',
+    title: 'Save in turns with ajo',
+    body: 'Everyone pays in, and one person takes it all each round.',
+    button: 'Open Ajo',
+    icon: 'people-outline',
+    to: '/ajo',
+    only: 'personal',
+  },
+  {
     tag: 'BOT',
     title: 'Let the bot pay your sellers',
     body: 'Connect Bybit and turn it on.',
     button: 'Open bot',
     icon: 'bot-outline',
     to: '/bot',
+    only: 'business',
   },
 ];
 
@@ -68,7 +81,9 @@ const TILE = 64;
  * Dark banner that slides through what the app offers. It stops moving by itself once the
  * person touches it, and never does with reduced motion or a screen reader on.
  */
-export function PromoBanner() {
+export function PromoBanner({ kind }: { kind: AccountKind }) {
+  const promos = ALL.filter((promo) => !promo.only || promo.only === kind);
+  const count = promos.length;
   const { colors } = useTheme();
   const scroller = useRef<ComponentRef<typeof ScrollView>>(null);
   const [width, setWidth] = useState(0);
@@ -89,11 +104,11 @@ export function PromoBanner() {
       if (!auto || reduced || width === 0) return;
       const timer = setTimeout(
         () =>
-          scroller.current?.scrollTo({ x: ((index + 1) % PROMOS.length) * width, animated: true }),
+          scroller.current?.scrollTo({ x: ((index + 1) % count) * width, animated: true }),
         STAY,
       );
       return () => clearTimeout(timer);
-    }, [auto, reduced, index, width]),
+    }, [auto, count, reduced, index, width]),
   );
 
   return (
@@ -113,7 +128,7 @@ export function PromoBanner() {
             if (width > 0) setIndex(Math.round(e.nativeEvent.contentOffset.x / width));
           }}
           style={styles.scroller}>
-          {PROMOS.map((promo) => (
+          {promos.map((promo) => (
             <View key={promo.tag} style={[styles.slide, { width }]}>
               <View style={styles.words}>
                 <View style={styles.brand}>
@@ -160,10 +175,10 @@ export function PromoBanner() {
         </ScrollView>
       </View>
       <View style={styles.dots}>
-        {PROMOS.map((promo, i) => (
+        {promos.map((promo, i) => (
           <PressableScale
             key={promo.tag}
-            accessibilityLabel={`Offer ${i + 1} of ${PROMOS.length}`}
+            accessibilityLabel={`Offer ${i + 1} of ${promos.length}`}
             accessibilityState={{ selected: i === index }}
             hitSlop={{ top: spacing.xs, bottom: spacing.md }}
             onPress={() => {

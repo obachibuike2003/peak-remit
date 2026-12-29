@@ -1,3 +1,4 @@
+import { type ReactNode } from 'react';
 import { type Control, Controller, type FieldPath, type FieldValues, useController } from 'react-hook-form';
 import { View } from 'react-native';
 
@@ -93,7 +94,13 @@ export function FormPicker<T extends FieldValues>({
   control,
   name,
   ...rest
-}: Bound<T> & { label: string; placeholder: string; icon: IconName; options: PickerOption[] }) {
+}: Bound<T> & {
+  label: string;
+  placeholder: string;
+  icon: IconName;
+  options: PickerOption[];
+  picture?: (value: string, size: number) => ReactNode;
+}) {
   const { field, fieldState } = useController({ control, name });
   return (
     <PickerField

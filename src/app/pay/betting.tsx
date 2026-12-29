@@ -1,6 +1,7 @@
 import { useWatch } from 'react-hook-form';
 import { z } from 'zod';
 
+import { bettingLogo } from '@/components/betting-logo';
 import { DemoNote } from '@/components/demo-note';
 import { FormAmount, FormInput, FormPicker } from '@/components/form-fields';
 import { NameCheck } from '@/components/name-check';
@@ -61,6 +62,7 @@ export default function BettingScreen() {
         label="Betting company"
         placeholder="Choose a company"
         icon="football-outline"
+        picture={bettingLogo}
         options={COMPANIES}
       />
       <FormInput

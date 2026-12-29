@@ -26,6 +26,7 @@ export const unstable_settings = { anchor: '(auth)' };
 export default function RootLayout() {
   const { dark, colors } = useTheme();
   const signedIn = useSession((s) => s.signedIn);
+  const business = useSession((s) => s.accountKind === 'business');
   const [loaded, problem] = useFonts({
     Outfit_600SemiBold: require('@/assets/fonts/Outfit_600SemiBold.ttf'),
     Outfit_700Bold: require('@/assets/fonts/Outfit_700Bold.ttf'),
@@ -75,17 +76,21 @@ export default function RootLayout() {
               <Stack.Screen name="autopay/index" options={{ title: 'Auto pay' }} />
               <Stack.Screen name="autopay/send" options={{ title: 'Send money again and again' }} />
               <Stack.Screen name="autopay/[id]" options={{ title: 'Auto payment' }} />
-              <Stack.Screen name="bot/connect" options={{ title: 'Connect Bybit' }} />
-              <Stack.Screen name="bot/pin" options={{ title: 'Enter your PIN' }} />
-              <Stack.Screen name="bot/fix" options={{ title: 'Fix and pay' }} />
-              <Stack.Screen name="bot/pay" options={{ title: 'Enter your PIN' }} />
+              <Stack.Protected guard={business}>
+                <Stack.Screen name="bot/connect" options={{ title: 'Connect Bybit' }} />
+                <Stack.Screen name="bot/pin" options={{ title: 'Enter your PIN' }} />
+                <Stack.Screen name="bot/fix" options={{ title: 'Fix and pay' }} />
+                <Stack.Screen name="bot/pay" options={{ title: 'Enter your PIN' }} />
+              </Stack.Protected>
               <Stack.Screen name="goal/new" options={{ title: 'New goal' }} />
               <Stack.Screen name="goal/move" options={{ title: 'Move goal money' }} />
               <Stack.Screen name="goal/auto" options={{ title: 'Automatic saving' }} />
               <Stack.Screen name="locked/index" options={{ title: 'Locked savings' }} />
               <Stack.Screen name="locked/new" options={{ title: 'Lock money' }} />
+              <Stack.Screen name="escrow/index" options={{ title: 'Pay on delivery' }} />
+              <Stack.Screen name="escrow/new" options={{ title: 'Pay a vendor' }} />
+              <Stack.Screen name="escrow/[id]" options={{ title: 'Your order' }} />
               <Stack.Screen name="budget" options={{ title: 'Budget' }} />
-              <Stack.Screen name="ajo/index" options={{ title: 'Ajo' }} />
               <Stack.Screen name="ajo/[id]" options={{ title: 'Ajo circle' }} />
               <Stack.Screen name="ajo/new" options={{ title: 'Start a circle' }} />
               <Stack.Screen name="stocks/index" options={{ title: 'Stocks' }} />

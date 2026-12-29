@@ -15,6 +15,7 @@ import { radius } from '@/theme';
 import { ago } from '@/utils/date';
 
 const KIND: Record<Notice['kind'], { icon: IconName; href: Href }> = {
+  escrow: { icon: 'cube-outline', href: '/escrow' },
   money: { icon: 'arrow-down-outline', href: '/transactions' },
   card: { icon: 'card-outline', href: '/cards' },
   help: { icon: 'flag-outline', href: '/support' },

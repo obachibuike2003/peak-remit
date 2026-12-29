@@ -1,4 +1,4 @@
-import { firstRun, lastMonths } from '@/utils/date';
+import { dayStart, firstRun, lastMonths } from '@/utils/date';
 
 import {
   type Account,
@@ -10,6 +10,7 @@ import {
   type ChatMessage,
   type Device,
   type Dispute,
+  type Escrow,
   type Friend,
   type Goal,
   type Lock,
@@ -133,6 +134,7 @@ export const transactions = withReference([
   { id: 'h4', title: 'Data', detail: 'Airtel 10 GB, 30 days', amount: naira(-4_000), at: on(1, 20, 16), status: 'successful', service: 'data' },
   { id: 'h5', title: 'Bisi Adeyemi', detail: 'Transfer to GTBank', amount: naira(-15_500), at: on(1, 16, 33), status: 'failed', party: bisi },
   { id: 'h6', title: 'Ajo contribution', detail: 'Family circle, week 6', amount: naira(-10_000), at: on(1, 9, 0), status: 'successful', service: 'ajo' },
+  { id: 'h20', title: 'Pay on delivery', detail: 'Ankara fabric, Sade Balogun', amount: naira(-28_000), at: on(2, 12, 5), status: 'successful', service: 'escrow', fee: 0 },
   { id: 'h7', title: 'Flight booking', detail: 'Lagos to Abuja', amount: naira(-118_400), at: on(3, 18, 52), status: 'successful', service: 'flights' },
   { id: 'h8', title: 'Stocks', detail: 'MTN Nigeria, 40 units', amount: naira(-19_750), at: on(3, 13, 14), status: 'reversed', service: 'stocks' },
   { id: 'h9', title: 'Tunde Bello', detail: 'Transfer received', amount: naira(82_500), at: on(4, 17, 27), status: 'successful', party: tunde },
@@ -168,6 +170,19 @@ export const businessTransactions = withReference([
 ]);
 
 const day = 86_400_000;
+
+export const escrows: Escrow[] = [
+  {
+    id: 'e1',
+    item: 'Ankara fabric',
+    vendor: { name: 'Sade Balogun', bank: 'Moniepoint', account: '8051447219' },
+    amount: naira(28_000),
+    deliverBy: dayStart(1),
+    status: 'sent',
+    times: { paid: on(2, 12, 5), sent: on(1, 10, 30) },
+    transactionId: 'h20',
+  },
+];
 
 export const locks: Lock[] = [
   {

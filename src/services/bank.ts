@@ -172,11 +172,12 @@ export const bank = {
     // Money going out leaves at once. Money coming in only counts when it has arrived.
     if (out && (worked || outcome === 'pending')) records.balance -= amount + fee;
     if (!out && worked) records.balance += amount;
-    if (worked && effect) applyEffect(order);
-
     const at = Date.now();
+    const id = `p${at}`;
+    if (worked && effect) applyEffect(order, id);
+
     const transaction: Transaction = {
-      id: `p${at}`,
+      id,
       title: order.title,
       detail: order.detail,
       amount: out ? -amount : amount,
@@ -217,7 +218,7 @@ const madeUpCode = (digits: number) =>
     .join('')
     .replace(/(\d{4})(?=\d)/g, '$1 ');
 
-function applyEffect({ effect, amount, direction }: OrderRequest['order']) {
+function applyEffect({ effect, amount, direction }: OrderRequest['order'], transactionId: string) {
   if (effect?.kind === 'goal') {
     const change = direction === 'out' ? amount : -amount;
     records.goals = records.goals.map((goal) =>
@@ -235,6 +236,13 @@ function applyEffect({ effect, amount, direction }: OrderRequest['order']) {
     const { name, until, interest } = effect;
     const startedAt = Date.now();
     records.locks = [{ id: `l${startedAt}`, name, amount, interest, startedAt, until }, ...records.locks];
+  } else if (effect?.kind === 'escrow') {
+    const { item, vendor, deliverBy } = effect;
+    const at = Date.now();
+    records.escrows = [
+      { id: `e${at}`, item, vendor, amount, deliverBy, status: 'paid', times: { paid: at }, transactionId },
+      ...records.escrows,
+    ];
   } else if (effect?.kind === 'ajo') {
     records.circles = records.circles.map((c) => (c.id === effect.id ? { ...c, paid: true } : c));
   } else if (effect?.kind === 'reward') {

@@ -80,6 +80,10 @@ export const support = {
     }
     const payment = records.transactions.find((t) => t.id === transactionId);
     if (!payment) throw new UserError('Choose the payment you want to report.');
+    // These have their own refund, so a report here could pay the money back twice.
+    if (payment.service === 'escrow') {
+      throw new UserError('Open this order in Pay on delivery and tap "There is a problem".');
+    }
     const at = Date.now();
     const made: Dispute = {
       id: `d${at}`,

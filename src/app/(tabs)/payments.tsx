@@ -33,6 +33,12 @@ export default function PaymentsScreen() {
       onPress: () => router.push('/send'),
     },
     {
+      icon: 'escrow',
+      title: 'Pay on delivery',
+      body: 'The vendor is paid when your goods come',
+      onPress: () => router.push('/escrow'),
+    },
+    {
       icon: 'money-in',
       title: 'Withdraw',
       body: 'To your own account at another bank',

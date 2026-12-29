@@ -26,6 +26,8 @@ export default function TransactionScreen() {
   const start = useTransfer((s) => s.start);
   const disputes = useDisputes();
   const report = disputes.data?.find((d) => d.transactionId === id);
+  // Pay on delivery has its own way to report a problem.
+  const escrow = data?.service === 'escrow';
 
   return (
     <DetailScreen title="Transaction details">
@@ -76,9 +78,15 @@ export default function TransactionScreen() {
           ) : null}
           <Button
             variant="secondary"
-            label={report ? 'See your report' : 'Report a problem'}
+            label={escrow ? 'See your order' : report ? 'See your report' : 'Report a problem'}
             onPress={() =>
-              router.push(report ? `/support/dispute/${report.id}` : `/support/report?id=${data.id}`)
+              router.push(
+                escrow
+                  ? '/escrow'
+                  : report
+                    ? `/support/dispute/${report.id}`
+                    : `/support/report?id=${data.id}`,
+              )
             }
           />
         </>

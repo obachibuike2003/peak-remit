@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
 import { Art } from '@/components/art';
-import { DetailScreen } from '@/components/detail-screen';
+import { TabScreen } from '@/components/tab-screen';
 import {
   Button,
   Card,
@@ -27,7 +27,7 @@ function status(circle: AjoCircle) {
 export default function AjoScreen() {
   const { data, isError, refetch } = useCircles();
   return (
-    <DetailScreen title="Ajo">
+    <TabScreen title="Ajo">
       <Text color="textSecondary">
         Everyone pays the same amount. Each round, one person takes it all.
       </Text>
@@ -61,7 +61,7 @@ export default function AjoScreen() {
           </PressableScale>
         ))
       )}
-    </DetailScreen>
+    </TabScreen>
   );
 }
 

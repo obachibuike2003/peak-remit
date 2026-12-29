@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Icon, type IconName, PressableScale, Text } from '@/components/ui';
 import { useTheme } from '@/hooks/use-theme';
+import { useSession } from '@/store/session';
 import { elevation, radius, spacing, tabBarHeight } from '@/theme';
 
 type TabBarProps = Parameters<NonNullable<ComponentProps<typeof Tabs>['tabBar']>>[0];
@@ -13,6 +14,7 @@ const TABS: Record<string, { label: string; icon: IconName; active: IconName }> 
   index: { label: 'Home', icon: 'home-outline', active: 'home' },
   payments: { label: 'Payments', icon: 'swap-horizontal-outline', active: 'swap-horizontal' },
   cards: { label: 'Cards', icon: 'card-outline', active: 'card' },
+  ajo: { label: 'Ajo', icon: 'people-outline', active: 'people' },
   bot: { label: 'Bot', icon: 'bot-outline', active: 'bot' },
   profile: { label: 'Profile', icon: 'person-circle-outline', active: 'person-circle' },
 };
@@ -20,6 +22,7 @@ const TABS: Record<string, { label: string; icon: IconName; active: IconName }> 
 export function FloatingTabBar({ state, emitter, navigateToTab }: TabBarProps) {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
+  const business = useSession((s) => s.accountKind === 'business');
 
   return (
     <View pointerEvents="box-none" style={[styles.wrap, { bottom: insets.bottom + spacing.md }]}>
@@ -32,7 +35,8 @@ export function FloatingTabBar({ state, emitter, navigateToTab }: TabBarProps) {
         ]}>
         {state.routes.map((route, index) => {
           const tab = TABS[route.name];
-          if (!tab) return null;
+          // Business has the bot in this place.
+          if (!tab || (business && route.name === 'ajo')) return null;
           const focused = state.index === index;
           const onPress = () => {
             const event = emitter.emit({

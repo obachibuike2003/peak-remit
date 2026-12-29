@@ -1,4 +1,5 @@
 import { Image } from 'expo-image';
+import { type ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { Logo } from '@/components/logo';
@@ -53,8 +54,28 @@ const LOGOS: Record<string, number> = {
 
 /** Round bank logo. The name is always written next to it, so screen readers skip it. */
 export function BankLogo({ bank, size = 40 }: { bank: string; size?: number }) {
+  return (
+    <RoundLogo source={LOGOS[bank]} size={size}>
+      {bank === HOME_BANK ? (
+        <Logo size={size * 0.62} />
+      ) : (
+        <Icon name="business-outline" size={size * 0.5} color="controlInk" />
+      )}
+    </RoundLogo>
+  );
+}
+
+/** A company's logo in a circle. The children show when there is no picture. */
+export function RoundLogo({
+  source,
+  size,
+  children,
+}: {
+  source?: number;
+  size: number;
+  children?: ReactNode;
+}) {
   const { colors } = useTheme();
-  const source = LOGOS[bank];
   return (
     <View
       accessible={false}
@@ -62,13 +83,7 @@ export function BankLogo({ bank, size = 40 }: { bank: string; size?: number }) {
         styles.logo,
         { width: size, height: size, backgroundColor: colors.control, borderColor: colors.border },
       ]}>
-      {source ? (
-        <Image source={source} accessible={false} style={styles.fill} />
-      ) : bank === HOME_BANK ? (
-        <Logo size={size * 0.62} />
-      ) : (
-        <Icon name="business-outline" size={size * 0.5} color="controlInk" />
-      )}
+      {source ? <Image source={source} accessible={false} style={styles.fill} /> : children}
     </View>
   );
 }

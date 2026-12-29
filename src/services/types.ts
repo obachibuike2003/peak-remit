@@ -114,7 +114,8 @@ export type BudgetId =
   | 'ajo'
   | 'stocks'
   | 'international'
-  | 'betting';
+  | 'betting'
+  | 'shopping';
 
 export type BudgetLimits = Partial<Record<BudgetId, Kobo>>;
 
@@ -126,6 +127,7 @@ export interface Line {
 /** What a payment changes besides the balance, once it is successful. */
 export type Effect =
   | { kind: 'goal'; id: string }
+  | { kind: 'escrow'; item: string; vendor: Party; deliverBy: number }
   | { kind: 'lock'; name: string; until: number; interest: Kobo }
   | { kind: 'ajo'; id: string }
   | { kind: 'stock'; ticker: string; units: number }
@@ -226,6 +228,7 @@ export type ServiceId =
   | 'international'
   | 'electricity'
   | 'betting'
+  | 'escrow'
   | 'tv'
   | 'savings'
   | 'autopay'
@@ -273,6 +276,30 @@ export interface Transaction {
   note?: string;
   /** The other person, for transfers. */
   party?: Party;
+}
+
+/**
+ * paid: we hold the money and the vendor has not sent the goods yet.
+ * sent: the goods are on the way. problem: the money stays held while our team checks.
+ * released: the vendor has the money. refunded: the buyer has it back.
+ */
+export type EscrowStatus = 'paid' | 'sent' | 'problem' | 'released' | 'refunded';
+
+/** Goods paid for on delivery. We hold the money until the buyer says they came. */
+export interface Escrow {
+  id: string;
+  item: string;
+  vendor: Party;
+  amount: Kobo;
+  /** The day the vendor promised. */
+  deliverBy: number;
+  status: EscrowStatus;
+  /** When each step was reached. */
+  times: Partial<Record<EscrowStatus, number>>;
+  /** The payment that put the money aside. */
+  transactionId: string;
+  /** What the buyer said went wrong. */
+  reason?: string;
 }
 
 export type CardKind = 'virtual' | 'physical';
@@ -359,7 +386,7 @@ export interface Device {
 
 export interface Notice {
   id: string;
-  kind: 'money' | 'card' | 'help' | 'reward' | 'safety';
+  kind: 'money' | 'card' | 'help' | 'reward' | 'safety' | 'escrow';
   title: string;
   body: string;
   at: number;

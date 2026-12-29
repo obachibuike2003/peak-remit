@@ -38,7 +38,7 @@ export default function ReportScreen() {
   const reason = useWatch({ control, name: 'reason' });
   const reported = new Set(disputes.data?.map((d) => d.transactionId));
   const options = (history.data ?? [])
-    .filter((t) => !reported.has(t.id))
+    .filter((t) => !reported.has(t.id) && t.service !== 'escrow')
     .map((t) => ({
       value: t.id,
       label: t.title,

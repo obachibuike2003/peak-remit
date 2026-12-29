@@ -18,6 +18,7 @@ export const SERVICES: Service[] = [
   { id: 'education', label: 'Education', about: 'Buy WAEC and NECO tokens', href: '/pay/education' },
   { id: 'stocks', label: 'Stocks', about: 'Buy and sell shares', href: '/stocks' },
   { id: 'international', label: "Int'l payment", about: 'Send money to other countries', href: '/pay/international' },
+  { id: 'escrow', label: 'Pay on delivery', about: 'The vendor is paid when your goods come', href: '/escrow' },
   { id: 'electricity', label: 'Electricity', about: 'Buy prepaid units or pay a bill', href: '/pay/electricity' },
   { id: 'tv', label: 'Cable TV', about: 'Renew your TV plan', href: '/pay/tv' },
   { id: 'betting', label: 'Betting', about: 'Add money to your betting wallet', href: '/pay/betting' },

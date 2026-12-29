@@ -26,7 +26,7 @@ Based on the goals app reference the owner approved, recoloured to red and white
 ## Screen map
 
 ```
-tabs (5): Home, Payments, Cards, Bot, Profile
+tabs (5): Home, Payments, Cards, Ajo (Personal) or Bot (Business), Profile
 
 (auth)        welcome (opening + 3 slides), sign-in, forgot-passcode,
               phone?purpose=signup|login, code?purpose=signup|device|reset, identity,

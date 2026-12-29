@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 
 import { bank } from './bank';
 import { autopay } from './autopay';
+import { escrow } from './escrow';
 import { type Network, products, type TvProvider } from './products';
 import { cards } from './cards';
 import { profile } from './profile';
@@ -105,6 +106,11 @@ export const useCards = () => useQuery({ queryKey: ['cards'], queryFn: cards.get
 
 export const useCard = (id: string) =>
   useQuery({ queryKey: ['cards', id], queryFn: () => cards.get(id) });
+
+export const useEscrows = () => useQuery({ queryKey: ['escrows'], queryFn: escrow.getAll });
+
+export const useEscrow = (id: string) =>
+  useQuery({ queryKey: ['escrows', id], queryFn: () => escrow.get(id) });
 
 export const useMessages = () => useQuery({ queryKey: ['messages'], queryFn: support.getMessages });
 

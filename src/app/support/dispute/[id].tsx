@@ -6,14 +6,13 @@ import { DetailScreen } from '@/components/detail-screen';
 import { DisputePill } from '@/components/dispute-row';
 import { FormError } from '@/components/form-error';
 import { Lines } from '@/components/lines';
-import { Button, Card, Icon, LoadError, Skeleton, Text } from '@/components/ui';
+import { Timeline } from '@/components/timeline';
+import { Button, Card, LoadError, Skeleton, Text } from '@/components/ui';
 import { useAct } from '@/hooks/use-act';
-import { useTheme } from '@/hooks/use-theme';
 import { useDispute } from '@/services/queries';
 import { support } from '@/services/support';
 import { type DisputeStatus } from '@/services/types';
 import { radius, spacing } from '@/theme';
-import { dayLabel, timeLabel } from '@/utils/date';
 import { formatNaira } from '@/utils/money';
 
 const STEPS: { id: DisputeStatus; title: string; next: string }[] = [
@@ -23,7 +22,6 @@ const STEPS: { id: DisputeStatus; title: string; next: string }[] = [
 ];
 
 export default function DisputeScreen() {
-  const { colors } = useTheme();
   const { id } = useLocalSearchParams<{ id: string }>();
   const { data, isError, refetch } = useDispute(id);
   const act = useAct();
@@ -43,40 +41,14 @@ export default function DisputeScreen() {
           </View>
 
           <Card style={styles.card}>
-            {STEPS.map((step, i) => {
-              const at = data.times[step.id];
-              const last = i === STEPS.length - 1;
-              return (
-                <View key={step.id} style={styles.step}>
-                  <View style={styles.track}>
-                    <View
-                      style={[
-                        styles.dot,
-                        at
-                          ? { backgroundColor: colors.brand, borderColor: colors.brand }
-                          : { borderColor: colors.borderStrong },
-                      ]}>
-                      {at ? <Icon name="checkmark" size={14} color="onBrand" /> : null}
-                    </View>
-                    {last ? null : (
-                      <View style={[styles.line, { backgroundColor: colors.track }]} />
-                    )}
-                  </View>
-                  <View
-                    accessible
-                    accessibilityLabel={`${step.title}, ${at ? `done, ${dayLabel(at)}` : `not yet. ${step.next}`}`}
-                    style={styles.words}>
-                    <Text variant="label" color={at ? 'textPrimary' : 'textSecondary'}>
-                      {step.title}
-                    </Text>
-                    <Text variant="caption" color="textSecondary">
-                      {at ? `${dayLabel(at)}, ${timeLabel(at)}` : step.next}
-                    </Text>
-                    {last && data.outcome ? <Text>{data.outcome}</Text> : null}
-                  </View>
-                </View>
-              );
-            })}
+            <Timeline
+              steps={STEPS.map(({ id: step, title, next }) => ({
+                title,
+                next,
+                at: data.times[step],
+                note: step === 'resolved' ? data.outcome : undefined,
+              }))}
+            />
           </Card>
 
           <Card style={styles.lines}>
@@ -112,21 +84,8 @@ export default function DisputeScreen() {
   );
 }
 
-const DOT = 26;
 const styles = StyleSheet.create({
   top: { alignItems: 'center', gap: spacing.sm, paddingVertical: spacing.sm },
   card: { padding: spacing.lg },
   lines: { paddingHorizontal: spacing.lg },
-  step: { flexDirection: 'row', gap: spacing.md },
-  track: { alignItems: 'center', width: DOT },
-  dot: {
-    width: DOT,
-    height: DOT,
-    borderRadius: radius.pill,
-    borderWidth: 2,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  line: { flex: 1, width: 2, marginVertical: spacing.xs },
-  words: { flex: 1, gap: 2, paddingTop: 2, paddingBottom: spacing.xl },
 });

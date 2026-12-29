@@ -9,9 +9,11 @@ const logo = (bank: string, size: number) => <BankLogo bank={bank} size={size} /
 export function BankPicker({
   value,
   onChange,
+  error,
 }: {
   value: string | null;
   onChange: (bank: string) => void;
+  error?: string;
 }) {
   return (
     <PickerField
@@ -23,6 +25,7 @@ export function BankPicker({
       options={OPTIONS}
       value={value ?? ''}
       onChange={onChange}
+      error={error}
     />
   );
 }
