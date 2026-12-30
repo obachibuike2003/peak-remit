@@ -4,7 +4,6 @@ import { AccessibilityInfo, Platform, ScrollView, StyleSheet, View } from 'react
 import { useReducedMotion } from 'react-native-reanimated';
 import Svg, { Defs, G, LinearGradient, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
 
-import { Logo } from '@/components/logo';
 import { Gloss, Icon, type IconName, PressableScale, Text } from '@/components/ui';
 import { useTheme } from '@/hooks/use-theme';
 import { useWhileFocused } from '@/hooks/use-while-focused';
@@ -18,7 +17,6 @@ import { formatNaira, type Kobo } from '@/utils/money';
 const naira = (amount: Kobo) => formatNaira(amount, { trimZeros: true });
 
 interface Promo {
-  tag: string;
   title: string;
   body: string;
   button: string;
@@ -31,7 +29,6 @@ interface Promo {
 /** Every promise here comes from the same numbers the app itself uses. */
 const ALL: Promo[] = [
   {
-    tag: 'HIGHER LIMITS',
     title: `Send up to ${naira(topLevel('personal').dayLimit)} a day`,
     body: 'Move to Level 3 with proof of address.',
     button: 'See levels',
@@ -40,24 +37,21 @@ const ALL: Promo[] = [
     only: 'personal',
   },
   {
-    tag: 'HIGHER LIMITS',
     title: `Send up to ${naira(topLevel('business').dayLimit)} a day`,
-    body: 'Add your business details to reach Level 5.',
+    body: 'Add your details to reach Level 5.',
     button: 'Add details',
     icon: 'rocket-outline',
     to: '/account/business',
     only: 'business',
   },
   {
-    tag: 'REWARDS',
     title: `Get ${naira(REWARD)} for each friend`,
-    body: 'They join with your code and make a first payment.',
+    body: 'They join with your code and pay once.',
     button: 'Invite friends',
     icon: 'gift-outline',
     to: '/invite',
   },
   {
-    tag: 'CARDS',
     title: 'Your virtual card, right away',
     body: `Pay online for a one-time ${naira(CARD_PRICE.virtual)}.`,
     button: 'Get a card',
@@ -65,16 +59,14 @@ const ALL: Promo[] = [
     to: '/card/new',
   },
   {
-    tag: 'AJO',
     title: 'Save in turns with ajo',
-    body: 'Everyone pays in, and one person takes it all each round.',
+    body: 'One person takes it all each round.',
     button: 'Open Ajo',
     icon: 'people-outline',
     to: '/ajo',
     only: 'personal',
   },
   {
-    tag: 'BOT',
     title: 'Let the bot pay your sellers',
     body: 'Connect Bybit and turn it on.',
     button: 'Open bot',
@@ -85,7 +77,7 @@ const ALL: Promo[] = [
 ];
 
 const STAY = 5000;
-const TILE = 64;
+const TILE = 48;
 
 /**
  * Dark banner that slides through what the app offers. It stops moving by itself once the
@@ -139,55 +131,43 @@ export function PromoBanner({ kind }: { kind: AccountKind }) {
           }}
           style={styles.scroller}>
           {promos.map((promo) => (
-            <View key={promo.tag} style={[styles.slide, { width }]}>
+            <PressableScale
+              key={promo.button}
+              accessibilityLabel={`${promo.title}. ${promo.button}`}
+              onPress={() => {
+                setAuto(false);
+                router.push(promo.to);
+              }}
+              style={[styles.slide, { width }]}>
               <View style={styles.words}>
-                <View style={styles.brand}>
-                  <Logo size={22} color="brandGlow" />
-                  <Text variant="label" color="onBrand" chrome numberOfLines={1}>
-                    Peak Remit
-                  </Text>
-                  <View style={[styles.tag, { backgroundColor: colors.promoFill }]}>
-                    <Text variant="tab" color="onBrand" chrome numberOfLines={1}>
-                      {promo.tag}
-                    </Text>
-                  </View>
-                </View>
                 <Text variant="button" color="onBrand">
                   {promo.title}
                 </Text>
                 <Text variant="caption" color="promoMuted">
                   {promo.body}
                 </Text>
-                <PressableScale
-                  accessibilityLabel={promo.button}
-                  onPress={() => {
-                    setAuto(false);
-                    router.push(promo.to);
-                  }}
-                  style={styles.target}>
-                  <View style={[styles.button, { backgroundColor: colors.control }]}>
-                    <Text variant="label" color="controlInk" chrome>
-                      {promo.button}
-                    </Text>
-                    <Icon name="chevron-forward" size={16} color="controlInk" />
-                  </View>
-                </PressableScale>
+                <View style={[styles.button, { backgroundColor: colors.control }]}>
+                  <Text variant="caption" color="controlInk" chrome>
+                    {promo.button}
+                  </Text>
+                  <Icon name="chevron-forward" size={14} color="controlInk" />
+                </View>
               </View>
               <View style={[styles.tile, elevation.high, { backgroundColor: colors.brand }]}>
                 <Gloss round={radius.panel} />
                 {/* The wrapper keeps the drawn robot icon above the gloss on the web. */}
                 <View style={styles.front}>
-                  <Icon name={promo.icon} size={32} color="onBrand" />
+                  <Icon name={promo.icon} size={26} color="onBrand" />
                 </View>
               </View>
-            </View>
+            </PressableScale>
           ))}
         </ScrollView>
       </View>
       <View accessibilityRole="tablist" style={styles.dots}>
         {promos.map((promo, i) => (
           <PressableScale
-            key={promo.tag}
+            key={promo.button}
             accessibilityLabel={`Offer ${i + 1} of ${promos.length}`}
             accessibilityRole="tab"
             aria-selected={i === index}
@@ -285,31 +265,20 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.md,
-    paddingTop: spacing.lg,
-    paddingBottom: spacing.sm,
-    paddingLeft: spacing.xl,
-    paddingRight: spacing.xl,
+    paddingVertical: spacing.md,
+    paddingHorizontal: spacing.lg,
   },
-  words: { flex: 1, gap: spacing.xs },
-  /** Runs on above the icon tile, which sits lower down. */
-  brand: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    gap: spacing.sm,
-    marginBottom: spacing.xs,
-    marginRight: -(TILE + spacing.md),
-  },
-  tag: { flexShrink: 1, borderRadius: radius.pill, paddingHorizontal: spacing.sm, paddingVertical: 3 },
-  target: { alignSelf: 'flex-start', minHeight: hitTarget, justifyContent: 'center' },
+  words: { flex: 1 },
   button: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.xs,
+    alignSelf: 'flex-start',
+    marginTop: spacing.sm,
     borderRadius: radius.pill,
-    paddingVertical: spacing.sm,
-    paddingLeft: spacing.lg,
-    paddingRight: spacing.md,
+    paddingVertical: spacing.xs,
+    paddingLeft: spacing.md,
+    paddingRight: spacing.sm,
   },
   tile: {
     width: TILE,

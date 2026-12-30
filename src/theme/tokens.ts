@@ -48,7 +48,6 @@ export const lightColors = {
   /** Near-black banner on Home, the same in both modes apart from its base. */
   promo: '#141414',
   promoDeep: '#070707',
-  promoFill: 'rgba(255,255,255,0.16)',
   promoLine: 'rgba(255,255,255,0.16)',
   promoMuted: 'rgba(255,255,255,0.82)',
 
@@ -101,7 +100,6 @@ export const darkColors: ColorTokens = {
 
   promo: '#1D1D20',
   promoDeep: '#0E0E10',
-  promoFill: 'rgba(255,255,255,0.16)',
   promoLine: 'rgba(255,255,255,0.16)',
   promoMuted: 'rgba(255,255,255,0.82)',
 
