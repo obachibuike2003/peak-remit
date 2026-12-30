@@ -6,7 +6,7 @@ import { spacing } from '@/theme';
 import { type CashFlow } from '@/utils/cash-flow';
 import { formatNaira } from '@/utils/money';
 
-/** Money in and out of the business this month, side by side. */
+/** Money in and out of the account this month, side by side. */
 export function MonthTotals({ flow }: { flow: CashFlow }) {
   const balanceHidden = usePreferences((s) => s.balanceHidden);
   return (

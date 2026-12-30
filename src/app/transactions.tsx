@@ -5,13 +5,15 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { DetailHeader } from '@/components/detail-header';
 import { Offline } from '@/components/offline';
+import { MonthTotals } from '@/components/month-totals';
 import { TransactionRow } from '@/components/transaction-row';
 import { Button, Gloss, Input, LoadError, Message, PressableScale, Skeleton, Text } from '@/components/ui';
 import { useTheme } from '@/hooks/use-theme';
 import { useTransactions } from '@/services/queries';
 import { type Transaction } from '@/services/types';
 import { hitTarget, radius, spacing } from '@/theme';
-import { dayLabel } from '@/utils/date';
+import { cashFlow } from '@/utils/cash-flow';
+import { dayLabel, monthStart } from '@/utils/date';
 
 const FILTERS: { label: string; match: (t: Transaction) => boolean }[] = [
   { label: 'All', match: () => true },
@@ -38,6 +40,10 @@ export default function TransactionsScreen() {
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState('All');
 
+  const flow = useMemo(
+    () => data && cashFlow(data.filter((t) => t.at >= monthStart())),
+    [data],
+  );
   const sections = useMemo(() => {
     const words = search.trim().toLowerCase();
     const match = FILTERS.find((f) => f.label === filter)?.match ?? (() => true);
@@ -79,6 +85,11 @@ export default function TransactionsScreen() {
             label="Get a statement"
             onPress={() => router.push('/statement')}
           />
+          {flow ? (
+            <MonthTotals flow={flow} />
+          ) : isError ? null : (
+            <Skeleton height={82} round={radius.card} />
+          )}
           <Input
             label="Search"
             placeholder="Name or service"

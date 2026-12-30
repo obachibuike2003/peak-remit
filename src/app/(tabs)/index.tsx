@@ -6,7 +6,6 @@ import { RefreshControl, StyleSheet, View } from 'react-native';
 import { AccountDetails } from '@/components/account-details';
 import { BalanceHero } from '@/components/balance-hero';
 import { HomeHeader } from '@/components/home-header';
-import { MonthTotals } from '@/components/month-totals';
 import { PromoBanner } from '@/components/promo-banner';
 import { SectionHeading } from '@/components/section-heading';
 import { findService } from '@/components/service-catalog';
@@ -29,8 +28,6 @@ import { type AccountKind } from '@/services/types';
 import { usePreferences } from '@/store/preferences';
 import { useSession } from '@/store/session';
 import { radius, spacing } from '@/theme';
-import { cashFlow } from '@/utils/cash-flow';
-import { monthStart } from '@/utils/date';
 
 export default function HomeScreen() {
   const { colors } = useTheme();
@@ -67,8 +64,6 @@ export default function HomeScreen() {
     else if (label === 'Withdraw') withdraw();
     else router.push('/send');
   };
-  const flow =
-    !moving && history.data && cashFlow(history.data.filter((item) => item.at >= monthStart()));
 
   return (
     <>
@@ -99,10 +94,6 @@ export default function HomeScreen() {
         )}
 
         <PromoBanner kind={kind} />
-
-        {kind === 'business' ? (
-          flow ? <MonthTotals flow={flow} /> : history.isError ? null : <Skeleton height={82} round={radius.card} />
-        ) : null}
 
         <SectionHeading
           title="Services"
