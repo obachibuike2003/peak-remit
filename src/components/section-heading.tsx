@@ -32,7 +32,13 @@ export function SectionHeading({
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  /** The link keeps its full tap height without pushing the sections apart. */
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginVertical: -spacing.sm,
+  },
   link: {
     flexDirection: 'row',
     alignItems: 'center',

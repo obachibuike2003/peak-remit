@@ -53,7 +53,7 @@ const styles = StyleSheet.create({
     maxWidth: 640,
     alignSelf: 'center',
     paddingHorizontal: spacing.screen,
-    gap: spacing.lg,
+    gap: spacing.md,
   },
   title: {
     flexDirection: 'row',

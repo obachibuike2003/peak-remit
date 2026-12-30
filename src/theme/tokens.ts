@@ -125,7 +125,7 @@ export const spacing = {
   xxxl: 32,
   huge: 48,
   /** Horizontal padding on every screen. */
-  screen: 20,
+  screen: 12,
 } as const;
 
 /** panel = inner card, card = outer card and hero, pill = buttons and nav. */

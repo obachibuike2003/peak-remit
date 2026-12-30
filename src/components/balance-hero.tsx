@@ -65,7 +65,7 @@ export function BalanceHero({
             onPress={() => onAction(action.label)}
             style={styles.action}>
             <View style={[styles.circle, elevation.low, { backgroundColor: colors.control }]}>
-              <Icon name={action.icon} size={26} color="controlInk" />
+              <Icon name={action.icon} size={22} color="controlInk" />
             </View>
             <Text variant="label" color="onBrand" maxFontSizeMultiplier={1.2} numberOfLines={1}>
               {action.label}
@@ -81,17 +81,17 @@ const styles = StyleSheet.create({
   card: {
     borderRadius: radius.card,
     alignItems: 'center',
-    gap: spacing.xxl,
-    paddingVertical: 28,
+    gap: spacing.md,
+    paddingVertical: spacing.lg,
     paddingHorizontal: spacing.lg,
   },
   balance: { alignItems: 'center', gap: spacing.xs, maxWidth: '100%' },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   actions: { flexDirection: 'row', width: '100%', maxWidth: 340 },
-  action: { flex: 1, alignItems: 'center', gap: spacing.sm },
+  action: { flex: 1, alignItems: 'center', gap: spacing.xs },
   circle: {
-    width: 56,
-    height: 56,
+    width: 46,
+    height: 46,
     borderRadius: radius.pill,
     alignItems: 'center',
     justifyContent: 'center',

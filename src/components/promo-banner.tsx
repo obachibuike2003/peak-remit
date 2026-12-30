@@ -37,7 +37,7 @@ const ALL: Promo[] = [
     only: 'personal',
   },
   {
-    title: `Send up to ${naira(topLevel('business').dayLimit)} a day`,
+    title: `Up to ${naira(topLevel('business').dayLimit)} a day`,
     body: 'Add your details to reach Level 5.',
     button: 'Add details',
     icon: 'rocket-outline',

@@ -6,7 +6,7 @@ import { type Service } from '@/components/service-catalog';
 import { Card, PressableScale, Text } from '@/components/ui';
 import { spacing } from '@/theme';
 
-const TILE = 58;
+const TILE = 50;
 
 /** Icons in rows of four. Pass `onMore` to end with a "More" icon. */
 export function ServiceGrid({ services, onMore }: { services: Service[]; onMore?: () => void }) {
@@ -65,8 +65,8 @@ function Tile({
 }
 
 const styles = StyleSheet.create({
-  grid: { flexDirection: 'row', flexWrap: 'wrap', rowGap: spacing.lg, paddingVertical: spacing.lg },
-  tile: { width: '25%', alignItems: 'center', gap: spacing.sm },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', rowGap: spacing.md, paddingVertical: spacing.md },
+  tile: { width: '25%', alignItems: 'center', gap: spacing.xs },
   // Tight, so "Education" stays on one line on small phones.
   name: { letterSpacing: -0.25 },
 });
