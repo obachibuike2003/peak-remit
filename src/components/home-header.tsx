@@ -11,6 +11,9 @@ const KINDS: { kind: AccountKind; label: string }[] = [
   { kind: 'business', label: 'Business' },
 ];
 
+/** What the eye sees. The tap areas around it stay at `hitTarget`. */
+const SIZE = 36;
+
 /** Profile picture, Personal / Business switch and notifications bell. */
 export function HomeHeader({
   kind,
@@ -29,15 +32,16 @@ export function HomeHeader({
   const { colors } = useTheme();
   return (
     <View style={styles.row}>
-      <PressableScale accessibilityLabel="Your profile" onPress={onProfile}>
-        <Bubble size={hitTarget}>
+      <PressableScale accessibilityLabel="Your profile" onPress={onProfile} style={styles.target}>
+        <Bubble size={SIZE}>
           <Image source={require('@/assets/avatar/avatar.png')} alt="" accessible={false} style={styles.photo} />
         </Bubble>
       </PressableScale>
 
       <View
         accessibilityRole="tablist"
-        style={[styles.switch, { backgroundColor: colors.brandTint }]}>
+        style={styles.switch}>
+        <View style={[styles.track, { backgroundColor: colors.brandTint }]} />
         {KINDS.map((option) => {
           const on = option.kind === kind;
           return (
@@ -48,18 +52,20 @@ export function HomeHeader({
               aria-selected={on}
               onPress={() => onKind(option.kind)}
               style={styles.option}>
-              {on ? <Gloss /> : null}
-              <Text variant="label" color={on ? 'onBrand' : 'textPrimary'} maxFontSizeMultiplier={1.15}>
-                {option.label}
-              </Text>
+              <View style={styles.pill}>
+                {on ? <Gloss /> : null}
+                <Text variant="caption" color={on ? 'onBrand' : 'textPrimary'} maxFontSizeMultiplier={1.15}>
+                  {option.label}
+                </Text>
+              </View>
             </PressableScale>
           );
         })}
       </View>
 
-      <PressableScale accessibilityLabel={unread ? 'Notifications, you have new ones' : 'Notifications'} onPress={onBell}>
-        <Bubble size={hitTarget}>
-          <Icon name="notifications-outline" size={24} color="brandInk" />
+      <PressableScale accessibilityLabel={unread ? 'Notifications, you have new ones' : 'Notifications'} onPress={onBell} style={[styles.target, styles.end]}>
+        <Bubble size={SIZE}>
+          <Icon name="notifications-outline" size={20} color="brandInk" />
           {unread ? (
             <View
               style={[
@@ -75,21 +81,38 @@ export function HomeHeader({
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  photo: { width: 40, height: 40, borderRadius: radius.pill },
+  /** Gives back the height that the tap areas add around the small shapes. */
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginVertical: (SIZE - hitTarget) / 2,
+  },
+  target: { width: hitTarget, height: hitTarget, justifyContent: 'center' },
+  end: { alignItems: 'flex-end' },
+  photo: { width: 30, height: 30, borderRadius: radius.pill },
   dot: {
     position: 'absolute',
-    top: 9,
-    right: 10,
-    width: 13,
-    height: 13,
+    top: 6,
+    right: 7,
+    width: 11,
+    height: 11,
     borderRadius: radius.pill,
     borderWidth: 2,
   },
-  switch: { flexDirection: 'row', padding: 4, borderRadius: radius.pill },
-  option: {
-    minHeight: hitTarget,
-    minWidth: 84,
+  switch: { flexDirection: 'row', paddingHorizontal: 3 },
+  track: {
+    position: 'absolute',
+    top: (hitTarget - SIZE) / 2,
+    bottom: (hitTarget - SIZE) / 2,
+    left: 0,
+    right: 0,
+    borderRadius: radius.pill,
+  },
+  option: { height: hitTarget, justifyContent: 'center' },
+  pill: {
+    height: SIZE - 6,
+    minWidth: 72,
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: radius.pill,
